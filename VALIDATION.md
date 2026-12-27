@@ -15,9 +15,14 @@
 - PL/SQL bulk summary: 1,000,000 rows; bidirectional reconciliation returned zero differences.
 - [Evidence report, actual SQL*Plus transcripts and before/after plans](oracle-sql-performance-tuning/evidence/2026-12-27/). The run includes one slight regression and six optimized values below timer resolution, with no unsupported speedup claims.
 
-## Pending hands-on verification
+## Verified SQL response evaluation and live Label Studio (27 December 2026)
+- [Oracle reference verification](sql-response-evaluation/evidence/2026-12-27/): all 100 queries executed in a separate synthetic Oracle 19c schema; 720 result rows matched exactly.
+- [Live Label Studio validation](annotation-quality-control/evidence/2026-12-27/): 100 SQL evaluation tasks and 300 sentiment tasks imported and exported successfully with matching IDs; the SQL tasks have no model judgments.
+- Live sanitized export of 300 generated sentiment annotations passed the QC engine without any issues. The separate injected-error control still detects seven deliberate defects.
+
+## Beyond the demonstrated scope
 - Actual cursor row-source statistics and a concurrent/write-heavy workload (beyond this isolated benchmark).
-- Load the separate Oracle evaluation fixture, check all 100 expected results on Oracle, then evaluate real candidate responses using a safe test connection.
-- Import the two synthetic task sets into Label Studio, inspect interfaces and export a small human-reviewed sample. Measure real annotator agreement only with independent labels.
+- Evaluate real, independently generated candidate responses using a safe test connection; no AI-model comparison is claimed.
+- Human labeling, independent adjudication, and annotator agreement metrics were not part of the synthetic QC control.
 
 The SQL tuning case now has verified Oracle evidence; real AI model-comparison results and human annotation accreditation are not claimed.

@@ -1,0 +1,8 @@
+sample_id,code
+ID-003,annotation_count
+ID-004,invalid_label
+ID-005,label_cardinality
+ID-006,gold_mismatch
+ID-007,text_mismatch
+ID-002,duplicate_task
+ID-001,missing_task

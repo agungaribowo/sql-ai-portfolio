@@ -2,6 +2,14 @@
 
 The flagship case study bridges database expertise and AI response evaluation. Ten query families with ten parameterized variants yield 100 distinct SQL tasks, ranging from basic filters to split-payment reconciliation and analytic windows.
 
+## Verified Oracle and Label Studio run
+
+The 100 reference queries matched independently calculated expected results in Oracle 19c. The task set also completed a live import/export round trip in Label Studio 1.23.2 (100/100 task IDs and data match; no real model judgments).
+
+![Oracle reference verification](evidence/2026-12-27/oracle-reference-verification.png)
+
+[View the raw Oracle output, actual results, evaluation report and Label Studio export](evidence/2026-12-27/).
+
 ## Run
 ```bash
 python build.py
@@ -9,7 +17,7 @@ python score.py candidate_results.json --output evaluation_report.json
 ```
 Each candidate record must contain `{"id":"SQL-001","rows":[[1],[2]]}` (illustrative format only). Accuracy is exact ordered result equality; missing and invalid submissions count against coverage and accuracy. Row order is tested when prescribed. The result scorer does not execute arbitrary model SQL.
 
-To validate on Oracle, load `oracle_fixture.sql` in a disposable dedicated schema and execute each reference query from benchmark.json. The fixture uses integer cents and numbered months to avoid dialect-specific date and floating point inconsistencies. Portable reference SQL was tested under SQLite, with independent Python calculations. Oracle execution and real model comparison are pending. The task set measures a controlled regression suite, not broad model ability.
+To validate on Oracle, load `oracle_fixture.sql` in a disposable dedicated schema and execute each reference query from benchmark.json. The fixture uses integer cents and numbered months to avoid dialect-specific date and floating point inconsistencies. Portable reference SQL was tested under SQLite, with independent Python calculations. All 100 reference queries were subsequently executed on Oracle 19c, with 720 result rows and zero mismatches. Real model comparison is pending. The task set measures a controlled regression suite, not broad model ability.
 
 ## Human evaluation rubric
 - **Correct:** syntactically valid Oracle SQL, exact requested columns and rows, correct NULL/duplicates/order semantics.

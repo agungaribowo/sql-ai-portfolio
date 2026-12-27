@@ -1,0 +1,2253 @@
+
+Session altered.
+
+
+User created.
+
+
+Grant succeeded.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+Commit complete.
+
+=== ORACLE SQL REFERENCE BENCHMARK ===
+
+USER
+--------------------------------------------------------------------------------------------------------------------------------
+SYS_CONTEXT('USERENV','CON_NAME')
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+PORTFOLIO_EVAL
+ORCLPDB
+
+
+1 row selected.
+
+
+TABLE_NAM  ROW_COUNT
+--------- ----------
+CUSTOMERS	  40
+ORDERS		 180
+PAYMENTS	 210
+
+3 rows selected.
+
+BEGIN|SQL-001
+12
+24
+36
+48
+60
+72
+84
+96
+108
+120
+132
+144
+156
+168
+180
+END|SQL-001
+BEGIN|SQL-002
+15|90780
+END|SQL-002
+BEGIN|SQL-003
+1|5
+11|5
+21|5
+31|5
+END|SQL-003
+BEGIN|SQL-004
+15|0
+END|SQL-004
+BEGIN|SQL-005
+12
+24
+36
+48
+60
+72
+84
+96
+108
+120
+132
+144
+156
+168
+180
+END|SQL-005
+BEGIN|SQL-006
+END|SQL-006
+BEGIN|SQL-007
+12|1744|1744
+24|3388|3388
+36|5032|5032
+48|6676|6676
+60|8320|8320
+72|9964|9964
+84|11608|11608
+96|1252|1252
+108|2896|2896
+120|4540|4540
+132|6184|6184
+144|7828|7828
+156|9472|9472
+168|11116|11116
+180|760|760
+END|SQL-007
+BEGIN|SQL-008
+84|11608|1
+168|11116|2
+72|9964|3
+END|SQL-008
+BEGIN|SQL-009
+12|1744
+24|5132
+36|10164
+48|16840
+60|25160
+72|35124
+84|46732
+96|47984
+108|50880
+120|55420
+132|61604
+144|69432
+156|78904
+168|90020
+180|90780
+END|SQL-009
+BEGIN|SQL-010
+1|26480
+13|34040
+25|30260
+END|SQL-010
+BEGIN|SQL-011
+11
+23
+35
+47
+59
+71
+83
+95
+107
+119
+131
+143
+155
+167
+179
+END|SQL-011
+BEGIN|SQL-012
+15|88725
+END|SQL-012
+BEGIN|SQL-013
+2|5
+12|5
+22|5
+32|5
+END|SQL-013
+BEGIN|SQL-014
+0|15
+END|SQL-014
+BEGIN|SQL-015
+END|SQL-015
+BEGIN|SQL-016
+11
+23
+35
+47
+59
+71
+83
+95
+107
+119
+131
+143
+155
+167
+179
+END|SQL-016
+BEGIN|SQL-017
+11|1607|0
+23|3251|0
+35|4895|0
+47|6539|0
+59|8183|0
+71|9827|0
+83|11471|0
+95|1115|0
+107|2759|0
+119|4403|0
+131|6047|0
+143|7691|0
+155|9335|0
+167|10979|0
+179|623|0
+END|SQL-017
+BEGIN|SQL-018
+83|11471|1
+167|10979|2
+71|9827|3
+END|SQL-018
+BEGIN|SQL-019
+11|1607
+23|4858
+35|9753
+47|16292
+59|24475
+71|34302
+83|45773
+95|46888
+107|49647
+119|54050
+131|60097
+143|67788
+155|77123
+167|88102
+179|88725
+END|SQL-019
+BEGIN|SQL-020
+6|33355
+18|29575
+30|25795
+END|SQL-020
+BEGIN|SQL-021
+10
+22
+34
+46
+58
+70
+82
+94
+106
+118
+130
+142
+154
+166
+178
+END|SQL-021
+BEGIN|SQL-022
+15|86670
+END|SQL-022
+BEGIN|SQL-023
+3|5
+13|5
+23|5
+33|5
+END|SQL-023
+BEGIN|SQL-024
+0|0
+END|SQL-024
+BEGIN|SQL-025
+END|SQL-025
+BEGIN|SQL-026
+10
+22
+34
+46
+58
+70
+82
+94
+106
+118
+130
+142
+154
+166
+178
+END|SQL-026
+BEGIN|SQL-027
+10|1470|0
+22|3114|0
+34|4758|0
+46|6402|0
+58|8046|0
+70|9690|0
+82|11334|0
+94|978|0
+106|2622|0
+118|4266|0
+130|5910|0
+142|7554|0
+154|9198|0
+166|10842|0
+178|486|0
+END|SQL-027
+BEGIN|SQL-028
+82|11334|1
+166|10842|2
+70|9690|3
+END|SQL-028
+BEGIN|SQL-029
+10|1470
+22|4584
+34|9342
+46|15744
+58|23790
+70|33480
+82|44814
+94|45792
+106|48414
+118|52680
+130|58590
+142|66144
+154|75342
+166|86184
+178|86670
+END|SQL-029
+BEGIN|SQL-030
+11|28890
+23|25110
+35|32670
+END|SQL-030
+BEGIN|SQL-031
+9
+21
+33
+45
+57
+69
+81
+93
+105
+117
+129
+141
+153
+165
+177
+END|SQL-031
+BEGIN|SQL-032
+15|84615
+END|SQL-032
+BEGIN|SQL-033
+4|5
+14|5
+24|5
+34|5
+END|SQL-033
+BEGIN|SQL-034
+15|0
+END|SQL-034
+BEGIN|SQL-035
+9
+21
+33
+45
+57
+69
+81
+93
+105
+117
+129
+141
+153
+165
+177
+END|SQL-035
+BEGIN|SQL-036
+END|SQL-036
+BEGIN|SQL-037
+9|1333|666
+21|2977|1488
+33|4621|2310
+45|6265|3132
+57|7909|3954
+69|9553|4776
+81|11197|5598
+93|841|420
+105|2485|1242
+117|4129|2064
+129|5773|2886
+141|7417|3708
+153|9061|4530
+165|10705|5352
+177|349|174
+END|SQL-037
+BEGIN|SQL-038
+81|11197|1
+165|10705|2
+69|9553|3
+END|SQL-038
+BEGIN|SQL-039
+9|1333
+21|4310
+33|8931
+45|15196
+57|23105
+69|32658
+81|43855
+93|44696
+105|47181
+117|51310
+129|57083
+141|64500
+153|73561
+165|84266
+177|84615
+END|SQL-039
+BEGIN|SQL-040
+4|28205
+16|24425
+28|31985
+END|SQL-040
+BEGIN|SQL-041
+8
+20
+32
+44
+56
+68
+80
+92
+104
+116
+128
+140
+152
+164
+176
+END|SQL-041
+BEGIN|SQL-042
+15|82560
+END|SQL-042
+BEGIN|SQL-043
+5|5
+15|5
+25|5
+35|5
+END|SQL-043
+BEGIN|SQL-044
+0|15
+END|SQL-044
+BEGIN|SQL-045
+END|SQL-045
+BEGIN|SQL-046
+8
+20
+32
+44
+56
+68
+80
+92
+104
+116
+128
+140
+152
+164
+176
+END|SQL-046
+BEGIN|SQL-047
+8|1196|0
+20|2840|0
+32|4484|0
+44|6128|0
+56|7772|0
+68|9416|0
+80|11060|0
+92|704|0
+104|2348|0
+116|3992|0
+128|5636|0
+140|7280|0
+152|8924|0
+164|10568|0
+176|212|0
+END|SQL-047
+BEGIN|SQL-048
+80|11060|1
+164|10568|2
+68|9416|3
+END|SQL-048
+BEGIN|SQL-049
+8|1196
+20|4036
+32|8520
+44|14648
+56|22420
+68|31836
+80|42896
+92|43600
+104|45948
+116|49940
+128|55576
+140|62856
+152|71780
+164|82348
+176|82560
+END|SQL-049
+BEGIN|SQL-050
+9|23740
+21|31300
+33|27520
+END|SQL-050
+BEGIN|SQL-051
+7
+19
+31
+43
+55
+67
+79
+91
+103
+115
+127
+139
+151
+163
+175
+END|SQL-051
+BEGIN|SQL-052
+15|92505
+END|SQL-052
+BEGIN|SQL-053
+6|5
+16|5
+26|5
+36|5
+END|SQL-053
+BEGIN|SQL-054
+0|0
+END|SQL-054
+BEGIN|SQL-055
+END|SQL-055
+BEGIN|SQL-056
+7
+19
+31
+43
+55
+67
+79
+91
+103
+115
+127
+139
+151
+163
+175
+END|SQL-056
+BEGIN|SQL-057
+7|1059|0
+19|2703|0
+31|4347|0
+43|5991|0
+55|7635|0
+67|9279|0
+79|10923|0
+91|567|0
+103|2211|0
+115|3855|0
+127|5499|0
+139|7143|0
+151|8787|0
+163|10431|0
+175|12075|0
+END|SQL-057
+BEGIN|SQL-058
+175|12075|1
+79|10923|2
+163|10431|3
+END|SQL-058
+BEGIN|SQL-059
+7|1059
+19|3762
+31|8109
+43|14100
+55|21735
+67|31014
+79|41937
+91|42504
+103|44715
+115|48570
+127|54069
+139|61212
+151|69999
+163|80430
+175|92505
+END|SQL-059
+BEGIN|SQL-060
+2|35055
+14|30615
+26|26835
+END|SQL-060
+BEGIN|SQL-061
+6
+18
+30
+42
+54
+66
+78
+90
+102
+114
+126
+138
+150
+162
+174
+END|SQL-061
+BEGIN|SQL-062
+15|90450
+END|SQL-062
+BEGIN|SQL-063
+7|5
+17|5
+27|5
+37|0
+END|SQL-063
+BEGIN|SQL-064
+15|0
+END|SQL-064
+BEGIN|SQL-065
+6
+18
+30
+42
+54
+66
+78
+90
+102
+114
+126
+138
+150
+162
+174
+END|SQL-065
+BEGIN|SQL-066
+END|SQL-066
+BEGIN|SQL-067
+6|922|922
+18|2566|2566
+30|4210|4210
+42|5854|5854
+54|7498|7498
+66|9142|9142
+78|10786|10786
+90|430|430
+102|2074|2074
+114|3718|3718
+126|5362|5362
+138|7006|7006
+150|8650|8650
+162|10294|10294
+174|11938|11938
+END|SQL-067
+BEGIN|SQL-068
+174|11938|1
+78|10786|2
+162|10294|3
+END|SQL-068
+BEGIN|SQL-069
+6|922
+18|3488
+30|7698
+42|13552
+54|21050
+66|30192
+78|40978
+90|41408
+102|43482
+114|47200
+126|52562
+138|59568
+150|68218
+162|78512
+174|90450
+END|SQL-069
+BEGIN|SQL-070
+7|29930
+19|26150
+31|34370
+END|SQL-070
+BEGIN|SQL-071
+5
+17
+29
+41
+53
+65
+77
+89
+101
+113
+125
+137
+149
+161
+173
+END|SQL-071
+BEGIN|SQL-072
+15|88395
+END|SQL-072
+BEGIN|SQL-073
+8|5
+18|5
+28|5
+38|0
+END|SQL-073
+BEGIN|SQL-074
+0|15
+END|SQL-074
+BEGIN|SQL-075
+END|SQL-075
+BEGIN|SQL-076
+5
+17
+29
+41
+53
+65
+77
+89
+101
+113
+125
+137
+149
+161
+173
+END|SQL-076
+BEGIN|SQL-077
+5|785|0
+17|2429|0
+29|4073|0
+41|5717|0
+53|7361|0
+65|9005|0
+77|10649|0
+89|293|0
+101|1937|0
+113|3581|0
+125|5225|0
+137|6869|0
+149|8513|0
+161|10157|0
+173|11801|0
+END|SQL-077
+BEGIN|SQL-078
+173|11801|1
+77|10649|2
+161|10157|3
+END|SQL-078
+BEGIN|SQL-079
+5|785
+17|3214
+29|7287
+41|13004
+53|20365
+65|29370
+77|40019
+89|40312
+101|42249
+113|45830
+125|51055
+137|57924
+149|66437
+161|76594
+173|88395
+END|SQL-079
+BEGIN|SQL-080
+12|25465
+24|33685
+36|29245
+END|SQL-080
+BEGIN|SQL-081
+4
+16
+28
+40
+52
+64
+76
+88
+100
+112
+124
+136
+148
+160
+172
+END|SQL-081
+BEGIN|SQL-082
+15|86340
+END|SQL-082
+BEGIN|SQL-083
+9|5
+19|5
+29|5
+39|0
+END|SQL-083
+BEGIN|SQL-084
+0|0
+END|SQL-084
+BEGIN|SQL-085
+END|SQL-085
+BEGIN|SQL-086
+4
+16
+28
+40
+52
+64
+76
+88
+100
+112
+124
+136
+148
+160
+172
+END|SQL-086
+BEGIN|SQL-087
+4|648|0
+16|2292|0
+28|3936|0
+40|5580|0
+52|7224|0
+64|8868|0
+76|10512|0
+88|156|0
+100|1800|0
+112|3444|0
+124|5088|0
+136|6732|0
+148|8376|0
+160|10020|0
+172|11664|0
+END|SQL-087
+BEGIN|SQL-088
+172|11664|1
+76|10512|2
+160|10020|3
+END|SQL-088
+BEGIN|SQL-089
+4|648
+16|2940
+28|6876
+40|12456
+52|19680
+64|28548
+76|39060
+88|39216
+100|41016
+112|44460
+124|49548
+136|56280
+148|64656
+160|74676
+172|86340
+END|SQL-089
+BEGIN|SQL-090
+5|24780
+17|33000
+29|28560
+END|SQL-090
+BEGIN|SQL-091
+3
+15
+27
+39
+51
+63
+75
+87
+99
+111
+123
+135
+147
+159
+171
+END|SQL-091
+BEGIN|SQL-092
+15|96285
+END|SQL-092
+BEGIN|SQL-093
+10|5
+20|5
+30|5
+40|0
+END|SQL-093
+BEGIN|SQL-094
+15|0
+END|SQL-094
+BEGIN|SQL-095
+3
+15
+27
+39
+51
+63
+75
+87
+99
+111
+123
+135
+147
+159
+171
+END|SQL-095
+BEGIN|SQL-096
+END|SQL-096
+BEGIN|SQL-097
+3|511|255
+15|2155|1077
+27|3799|1899
+39|5443|2721
+51|7087|3543
+63|8731|4365
+75|10375|5187
+87|12019|6009
+99|1663|831
+111|3307|1653
+123|4951|2475
+135|6595|3297
+147|8239|4119
+159|9883|4941
+171|11527|5763
+END|SQL-097
+BEGIN|SQL-098
+87|12019|1
+171|11527|2
+75|10375|3
+END|SQL-098
+BEGIN|SQL-099
+3|511
+15|2666
+27|6465
+39|11908
+51|18995
+63|27726
+75|38101
+87|50120
+99|51783
+111|55090
+123|60041
+135|66636
+147|74875
+159|84758
+171|96285
+END|SQL-099
+BEGIN|SQL-100
+10|32315
+22|27875
+34|36095
+END|SQL-100
+=== ORACLE BENCHMARK COMPLETE ===
