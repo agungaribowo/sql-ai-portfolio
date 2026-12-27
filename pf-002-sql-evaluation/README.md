@@ -22,3 +22,6 @@ Import label_studio_tasks.json and use label_studio.xml. Replace placeholders wi
 
 ## Evaluator smoke demonstration
 [demo_candidate_results.json](demo_candidate_results.json) contains deliberately perturbed reference rows (not model responses). [demo_evaluation_report.json](demo_evaluation_report.json) demonstrates the scorer's error categories with two missing responses and deliberate result/order mismatches. This checks the scoring pipeline only; it does not measure AI-model performance.
+
+### Automated Oracle verification
+After importing `@oracle_fixture.sql` in SQL*Plus (fresh lab schema), set ORACLE_USER and ORACLE_DSN, install python-oracledb, then run `python oracle_verify.py --confirm-lab`. It checks all 100 reference queries and writes a JSON report, with no stored passwords or raw connection details. A nonzero exit signals a mismatch or execution error.

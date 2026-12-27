@@ -4,3 +4,6 @@ __pycache__/
 .env
 *.log
 pf-001-oracle-tuning/results/
+pf-002-sql-evaluation/oracle_reference_report.json
+pf-002-sql-evaluation/evaluation_report.json
+pf-003-annotation-qc/clean_results/
