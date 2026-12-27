@@ -1,0 +1,312 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Oracle Evidence | Agung Aribowo</title><style>*{box-sizing:border-box}body{margin:0;background:#edf2f7;font:16px system-ui;color:#17263c}main{width:1160px;margin:28px auto}section{background:white;border:1px solid #dce5ef;border-radius:14px;padding:24px;margin:24px 0}h1{font-size:32px;letter-spacing:-.8px;margin:8px 0}h2{font-size:25px;margin:0 0 10px}h3{margin:5px 0 14px;font-size:18px}.sub{color:#53647b}.label{font-size:12px;font-weight:700;letter-spacing:1.6px;color:#226494}.metrics{display:flex;gap:14px;margin:18px 0}.metric{background:#eef6fc;flex:1;padding:14px;border-radius:8px}.metric strong{display:block;font-size:24px;color:#0b526c}small{display:block;color:#53647b;margin-top:10px}.plan{background:#142236;color:#f0f4f8;padding:16px;border-radius:10px;overflow:hidden;margin:12px 0;font:14px/1.48 'DejaVu Sans Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere}.query{font:14px/1.5 'DejaVu Sans Mono',monospace;background:#f1f5f9;padding:12px;white-space:pre-wrap;border-radius:6px;overflow-wrap:anywhere}.phase{border-top:1px solid #e2e8f0;padding-top:14px;margin:16px 0}.phase-header{display:flex;justify-content:space-between;align-items:center}.good{color:#087c62;font-weight:700}.regress{color:#a44d15;font-weight:700}table{border-collapse:collapse;width:100%;font-size:15px}th{text-align:left;background:#edf2f7}th,td{padding:10px 12px;border-bottom:1px solid #dce5ef}.badge{background:#e1f5ed;color:#0b7358;border-radius:20px;padding:7px 12px;font-weight:700;font-size:13px}</style><main><section id="summary"><div class="label">AGUNG ARIBOWO · DATABASE ENGINEERING · VERIFIED RUN</div><h1>Oracle SQL Performance Tuning</h1><p class="sub">Oracle Database 19c Enterprise Edition 19.3 · local synthetic retail lab · 27 December 2026</p><div class="metrics"><div class="metric"><strong>1,000,000</strong>orders</div><div class="metric"><strong>3,000,000</strong>order items</div><div class="metric"><strong>10 / 10</strong>query pairs equivalent</div><div class="metric"><strong>0</strong>PL/SQL summary differences</div></div><table><thead><tr><th>Query case</th><th>Baseline median</th><th>Optimized median</th><th>Set differences</th><th>Plan hash</th></tr></thead><tbody><tr><td>Day Range</td><td>127 ms</td><td class="good">15 ms</td><td>0</td><td>Same</td></tr><tr><td>Month Range</td><td>96 ms</td><td class="good">Below timer resolution*</td><td>0</td><td>Changed</td></tr><tr><td>Customer History</td><td>57 ms</td><td class="good">Below timer resolution*</td><td>0</td><td>Changed</td></tr><tr><td>Status And Date</td><td>93 ms</td><td class="good">Below timer resolution*</td><td>0</td><td>Changed</td></tr><tr><td>Item Lookup</td><td>181 ms</td><td class="good">Below timer resolution*</td><td>0</td><td>Changed</td></tr><tr><td>Product Lookup</td><td>182 ms</td><td class="good">Below timer resolution*</td><td>0</td><td>Changed</td></tr><tr><td>Paid Exists</td><td>35 ms</td><td class="good">Below timer resolution*</td><td>0</td><td>Changed</td></tr><tr><td>Region Count</td><td>27 ms</td><td class="regress">29 ms</td><td>0</td><td>Changed</td></tr><tr><td>Category Sales</td><td>132 ms</td><td class="good">100 ms</td><td>0</td><td>Same</td></tr><tr><td>Payment Day</td><td>156 ms</td><td class="good">39 ms</td><td>0</td><td>Same</td></tr></tbody></table><small>Five warmed server-side executions per query, with full result fetch into PL/SQL collections; no cache flush. * Recorded 0.000 ms denotes timing precision, not zero elapsed time. Cost estimates are not runtime. Region count regressed slightly (27 → 29 ms); do not infer universal improvement.</small><small>Rendered from the actual SQL*Plus transcript. This is an evidence view, not a fabricated SQL Developer interface.</small></section><section id="day_range"><div class="label">ORACLE 19C · SQL*Plus / DBMS_XPLAN · 27 DEC 2026</div><h2>Day Range</h2><p class="sub">Synthetic retail dataset · 1,000,000 orders · 3,000,000 items</p><span class="badge">0 set differences · 1370 → 1370 result rows</span><div class="phase"><div class="phase-header"><h3>Baseline</h3><strong>127 ms</strong></div><pre class="query">SELECT order_id FROM retail_orders WHERE TRUNC(order_date)=DATE &#x27;2024-06-01&#x27;</pre><pre class="plan">Plan hash value: 811194579
+
+-----------------------------------------------------------------------------------
+| Id  | Operation         | Name          | Rows  | Bytes | Cost (%CPU)| Time     |
+-----------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT  |               | 10000 |   126K|  1271   (7)| 00:00:01 |
+|*  1 |  TABLE ACCESS FULL| RETAIL_ORDERS | 10000 |   126K|  1271   (7)| 00:00:01 |
+-----------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - filter(TRUNC(INTERNAL_FUNCTION(&quot;ORDER_DATE&quot;))=TO_DATE(&#x27; 2024-06-01
+              00:00:00&#x27;, &#x27;syyyy-mm-dd hh24:mi:ss&#x27;))</pre></div><div class="phase"><div class="phase-header"><h3>Optimized</h3><strong>15 ms</strong></div><pre class="query">SELECT order_id FROM retail_orders WHERE order_date&gt;=DATE &#x27;2024-06-01&#x27; AND order_date&lt;DATE &#x27;2024-06-02&#x27;</pre><pre class="plan">Plan hash value: 811194579
+
+-----------------------------------------------------------------------------------
+| Id  | Operation         | Name          | Rows  | Bytes | Cost (%CPU)| Time     |
+-----------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT  |               |  1484 | 19292 |  1215   (2)| 00:00:01 |
+|*  1 |  TABLE ACCESS FULL| RETAIL_ORDERS |  1484 | 19292 |  1215   (2)| 00:00:01 |
+-----------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - filter(&quot;ORDER_DATE&quot;&lt;TO_DATE(&#x27; 2024-06-02 00:00:00&#x27;, &#x27;syyyy-mm-dd
+              hh24:mi:ss&#x27;) AND &quot;ORDER_DATE&quot;&gt;=TO_DATE(&#x27; 2024-06-01 00:00:00&#x27;,
+              &#x27;syyyy-mm-dd hh24:mi:ss&#x27;))</pre></div><small>SQL and DBMS_XPLAN output from the real Oracle session. These are estimated execution plans, not actual cursor statistics. Recorded zero denotes timing precision.</small></section><section id="month_range"><div class="label">ORACLE 19C · SQL*Plus / DBMS_XPLAN · 27 DEC 2026</div><h2>Month Range</h2><p class="sub">Synthetic retail dataset · 1,000,000 orders · 3,000,000 items</p><span class="badge">0 set differences · 1 → 1 result rows</span><div class="phase"><div class="phase-header"><h3>Baseline</h3><strong>96 ms</strong></div><pre class="query">SELECT COUNT(*) FROM retail_orders WHERE TO_CHAR(order_date,&#x27;YYYYMM&#x27;)=&#x27;202407&#x27;</pre><pre class="plan">Plan hash value: 3786670630
+
+------------------------------------------------------------------------------------
+| Id  | Operation          | Name          | Rows  | Bytes | Cost (%CPU)| Time     |
+------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT   |               |     1 |     8 |  1252   (5)| 00:00:01 |
+|   1 |  SORT AGGREGATE    |               |     1 |     8 |            |          |
+|*  2 |   TABLE ACCESS FULL| RETAIL_ORDERS | 10000 | 80000 |  1252   (5)| 00:00:01 |
+------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - filter(TO_CHAR(INTERNAL_FUNCTION(&quot;ORDER_DATE&quot;),&#x27;YYYYMM&#x27;)=&#x27;202407&#x27;)</pre></div><div class="phase"><div class="phase-header"><h3>Optimized</h3><strong>Below timer resolution*</strong></div><pre class="query">SELECT COUNT(*) FROM retail_orders WHERE order_date&gt;=DATE &#x27;2024-07-01&#x27; AND order_date&lt;DATE &#x27;2024-08-01&#x27;</pre><pre class="plan">Plan hash value: 3413721207
+
+-------------------------------------------------------------------------------------
+| Id  | Operation         | Name            | Rows  | Bytes | Cost (%CPU)| Time     |
+-------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT  |                 |     1 |     8 |   116   (1)| 00:00:01 |
+|   1 |  SORT AGGREGATE   |                 |     1 |     8 |            |          |
+|*  2 |   INDEX RANGE SCAN| RETAIL_IDX_O_DT | 42582 |   332K|   116   (1)| 00:00:01 |
+-------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - access(&quot;ORDER_DATE&quot;&gt;=TO_DATE(&#x27; 2024-07-01 00:00:00&#x27;, &#x27;syyyy-mm-dd
+              hh24:mi:ss&#x27;) AND &quot;ORDER_DATE&quot;&lt;TO_DATE(&#x27; 2024-08-01 00:00:00&#x27;, &#x27;syyyy-mm-dd
+              hh24:mi:ss&#x27;))</pre></div><small>SQL and DBMS_XPLAN output from the real Oracle session. These are estimated execution plans, not actual cursor statistics. Recorded zero denotes timing precision.</small></section><section id="customer_history"><div class="label">ORACLE 19C · SQL*Plus / DBMS_XPLAN · 27 DEC 2026</div><h2>Customer History</h2><p class="sub">Synthetic retail dataset · 1,000,000 orders · 3,000,000 items</p><span class="badge">0 set differences · 20 → 20 result rows</span><div class="phase"><div class="phase-header"><h3>Baseline</h3><strong>57 ms</strong></div><pre class="query">SELECT order_id FROM retail_orders WHERE TO_CHAR(customer_id)=&#x27;1234&#x27;</pre><pre class="plan">Plan hash value: 811194579
+
+-----------------------------------------------------------------------------------
+| Id  | Operation         | Name          | Rows  | Bytes | Cost (%CPU)| Time     |
+-----------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT  |               |    20 |   200 |  1220   (3)| 00:00:01 |
+|*  1 |  TABLE ACCESS FULL| RETAIL_ORDERS |    20 |   200 |  1220   (3)| 00:00:01 |
+-----------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - filter(TO_CHAR(&quot;CUSTOMER_ID&quot;)=&#x27;1234&#x27;)</pre></div><div class="phase"><div class="phase-header"><h3>Optimized</h3><strong>Below timer resolution*</strong></div><pre class="query">SELECT order_id FROM retail_orders WHERE customer_id=1234</pre><pre class="plan">Plan hash value: 1251053697
+
+-------------------------------------------------------------------------------------------------------------
+| Id  | Operation                           | Name                  | Rows  | Bytes | Cost (%CPU)| Time     |
+-------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                    |                       |    20 |   200 |    23   (0)| 00:00:01 |
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| RETAIL_ORDERS         |    20 |   200 |    23   (0)| 00:00:01 |
+|*  2 |   INDEX RANGE SCAN                  | RETAIL_IDX_O_CUSTOMER |    20 |       |     3   (0)| 00:00:01 |
+-------------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - access(&quot;CUSTOMER_ID&quot;=1234)</pre></div><small>SQL and DBMS_XPLAN output from the real Oracle session. These are estimated execution plans, not actual cursor statistics. Recorded zero denotes timing precision.</small></section><section id="status_and_date"><div class="label">ORACLE 19C · SQL*Plus / DBMS_XPLAN · 27 DEC 2026</div><h2>Status And Date</h2><p class="sub">Synthetic retail dataset · 1,000,000 orders · 3,000,000 items</p><span class="badge">0 set differences · 1 → 1 result rows</span><div class="phase"><div class="phase-header"><h3>Baseline</h3><strong>93 ms</strong></div><pre class="query">SELECT COUNT(*) FROM retail_orders WHERE status=&#x27;COMPLETE&#x27; AND TRUNC(order_date)=DATE &#x27;2024-04-01&#x27;</pre><pre class="plan">Plan hash value: 3786670630
+
+------------------------------------------------------------------------------------
+| Id  | Operation          | Name          | Rows  | Bytes | Cost (%CPU)| Time     |
+------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT   |               |     1 |    17 |  1236   (4)| 00:00:01 |
+|   1 |  SORT AGGREGATE    |               |     1 |    17 |            |          |
+|*  2 |   TABLE ACCESS FULL| RETAIL_ORDERS |  3333 | 56661 |  1236   (4)| 00:00:01 |
+------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - filter(&quot;STATUS&quot;=&#x27;COMPLETE&#x27; AND
+              TRUNC(INTERNAL_FUNCTION(&quot;ORDER_DATE&quot;))=TO_DATE(&#x27; 2024-04-01 00:00:00&#x27;,
+              &#x27;syyyy-mm-dd hh24:mi:ss&#x27;))</pre></div><div class="phase"><div class="phase-header"><h3>Optimized</h3><strong>Below timer resolution*</strong></div><pre class="query">SELECT COUNT(*) FROM retail_orders WHERE status=&#x27;COMPLETE&#x27; AND order_date&gt;=DATE &#x27;2024-04-01&#x27; AND order_date&lt;DATE &#x27;2024-04-02&#x27;</pre><pre class="plan">Plan hash value: 529889528
+
+-----------------------------------------------------------------------------------------
+| Id  | Operation         | Name                | Rows  | Bytes | Cost (%CPU)| Time     |
+-----------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT  |                     |     1 |    17 |     6   (0)| 00:00:01 |
+|   1 |  SORT AGGREGATE   |                     |     1 |    17 |            |          |
+|*  2 |   INDEX RANGE SCAN| RETAIL_IDX_O_STATUS |   890 | 15130 |     6   (0)| 00:00:01 |
+-----------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - access(&quot;STATUS&quot;=&#x27;COMPLETE&#x27; AND &quot;ORDER_DATE&quot;&gt;=TO_DATE(&#x27; 2024-04-01
+              00:00:00&#x27;, &#x27;syyyy-mm-dd hh24:mi:ss&#x27;) AND &quot;ORDER_DATE&quot;&lt;TO_DATE(&#x27; 2024-04-02
+              00:00:00&#x27;, &#x27;syyyy-mm-dd hh24:mi:ss&#x27;))</pre></div><small>SQL and DBMS_XPLAN output from the real Oracle session. These are estimated execution plans, not actual cursor statistics. Recorded zero denotes timing precision.</small></section><section id="item_lookup"><div class="label">ORACLE 19C · SQL*Plus / DBMS_XPLAN · 27 DEC 2026</div><h2>Item Lookup</h2><p class="sub">Synthetic retail dataset · 1,000,000 orders · 3,000,000 items</p><span class="badge">0 set differences · 3 → 3 result rows</span><div class="phase"><div class="phase-header"><h3>Baseline</h3><strong>181 ms</strong></div><pre class="query">SELECT item_id FROM retail_order_items WHERE TO_CHAR(order_id)=&#x27;1234&#x27;</pre><pre class="plan">Plan hash value: 851623197
+
+----------------------------------------------------------------------------------------
+| Id  | Operation         | Name               | Rows  | Bytes | Cost (%CPU)| Time     |
+----------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT  |                    |     3 |    33 |  3367   (3)| 00:00:01 |
+|*  1 |  TABLE ACCESS FULL| RETAIL_ORDER_ITEMS |     3 |    33 |  3367   (3)| 00:00:01 |
+----------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - filter(TO_CHAR(&quot;ORDER_ID&quot;)=&#x27;1234&#x27;)</pre></div><div class="phase"><div class="phase-header"><h3>Optimized</h3><strong>Below timer resolution*</strong></div><pre class="query">SELECT item_id FROM retail_order_items WHERE order_id=1234</pre><pre class="plan">Plan hash value: 2865370688
+
+----------------------------------------------------------------------------------------------------------
+| Id  | Operation                           | Name               | Rows  | Bytes | Cost (%CPU)| Time     |
+----------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                    |                    |     3 |    33 |     6   (0)| 00:00:01 |
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| RETAIL_ORDER_ITEMS |     3 |    33 |     6   (0)| 00:00:01 |
+|*  2 |   INDEX RANGE SCAN                  | RETAIL_IDX_I_ORDER |     3 |       |     3   (0)| 00:00:01 |
+----------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - access(&quot;ORDER_ID&quot;=1234)</pre></div><small>SQL and DBMS_XPLAN output from the real Oracle session. These are estimated execution plans, not actual cursor statistics. Recorded zero denotes timing precision.</small></section><section id="product_lookup"><div class="label">ORACLE 19C · SQL*Plus / DBMS_XPLAN · 27 DEC 2026</div><h2>Product Lookup</h2><p class="sub">Synthetic retail dataset · 1,000,000 orders · 3,000,000 items</p><span class="badge">0 set differences · 1 → 1 result rows</span><div class="phase"><div class="phase-header"><h3>Baseline</h3><strong>182 ms</strong></div><pre class="query">SELECT SUM(qty) FROM retail_order_items WHERE TO_CHAR(product_id)=&#x27;123&#x27;</pre><pre class="plan">Plan hash value: 227354552
+
+-----------------------------------------------------------------------------------------
+| Id  | Operation          | Name               | Rows  | Bytes | Cost (%CPU)| Time     |
+-----------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT   |                    |     1 |     7 |  3372   (3)| 00:00:01 |
+|   1 |  SORT AGGREGATE    |                    |     1 |     7 |            |          |
+|*  2 |   TABLE ACCESS FULL| RETAIL_ORDER_ITEMS |   300 |  2100 |  3372   (3)| 00:00:01 |
+-----------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - filter(TO_CHAR(&quot;PRODUCT_ID&quot;)=&#x27;123&#x27;)</pre></div><div class="phase"><div class="phase-header"><h3>Optimized</h3><strong>Below timer resolution*</strong></div><pre class="query">SELECT SUM(qty) FROM retail_order_items WHERE product_id=123</pre><pre class="plan">Plan hash value: 2044908323
+
+-------------------------------------------------------------------------------------------------------------
+| Id  | Operation                            | Name                 | Rows  | Bytes | Cost (%CPU)| Time     |
+-------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                     |                      |     1 |     7 |   302   (0)| 00:00:01 |
+|   1 |  SORT AGGREGATE                      |                      |     1 |     7 |            |          |
+|   2 |   TABLE ACCESS BY INDEX ROWID BATCHED| RETAIL_ORDER_ITEMS   |   300 |  2100 |   302   (0)| 00:00:01 |
+|*  3 |    INDEX RANGE SCAN                  | RETAIL_IDX_I_PRODUCT |   300 |       |     3   (0)| 00:00:01 |
+-------------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   3 - access(&quot;PRODUCT_ID&quot;=123)</pre></div><small>SQL and DBMS_XPLAN output from the real Oracle session. These are estimated execution plans, not actual cursor statistics. Recorded zero denotes timing precision.</small></section><section id="paid_exists"><div class="label">ORACLE 19C · SQL*Plus / DBMS_XPLAN · 27 DEC 2026</div><h2>Paid Exists</h2><p class="sub">Synthetic retail dataset · 1,000,000 orders · 3,000,000 items</p><span class="badge">0 set differences · 20 → 20 result rows</span><div class="phase"><div class="phase-header"><h3>Baseline</h3><strong>35 ms</strong></div><pre class="query">SELECT o.order_id FROM retail_orders o WHERE o.customer_id=1234 AND (SELECT COUNT(*) FROM retail_payments p WHERE p.order_id=o.order_id AND p.status=&#x27;PAID&#x27;)&gt;0</pre><pre class="plan">Plan hash value: 4281031072
+
+--------------------------------------------------------------------------------------
+| Id  | Operation          | Name            | Rows  | Bytes | Cost (%CPU)| Time     |
+--------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT   |                 |    20 |   440 |  2227   (2)| 00:00:01 |
+|*  1 |  HASH JOIN SEMI    |                 |    20 |   440 |  2227   (2)| 00:00:01 |
+|*  2 |   TABLE ACCESS FULL| RETAIL_ORDERS   |    20 |   200 |  1213   (2)| 00:00:01 |
+|*  3 |   TABLE ACCESS FULL| RETAIL_PAYMENTS |   500K|  5859K|  1010   (3)| 00:00:01 |
+--------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - access(&quot;P&quot;.&quot;ORDER_ID&quot;=&quot;O&quot;.&quot;ORDER_ID&quot;)
+   2 - filter(&quot;O&quot;.&quot;CUSTOMER_ID&quot;=1234)
+   3 - filter(&quot;P&quot;.&quot;STATUS&quot;=&#x27;PAID&#x27;)</pre></div><div class="phase"><div class="phase-header"><h3>Optimized</h3><strong>Below timer resolution*</strong></div><pre class="query">SELECT o.order_id FROM retail_orders o WHERE o.customer_id=1234 AND EXISTS (SELECT 1 FROM retail_payments p WHERE p.order_id=o.order_id AND p.status=&#x27;PAID&#x27;)</pre><pre class="plan">Plan hash value: 3203421362
+
+--------------------------------------------------------------------------------------------------------------
+| Id  | Operation                            | Name                  | Rows  | Bytes | Cost (%CPU)| Time     |
+--------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                     |                       |    20 |   440 |    63   (0)| 00:00:01 |
+|   1 |  NESTED LOOPS SEMI                   |                       |    20 |   440 |    63   (0)| 00:00:01 |
+|   2 |   TABLE ACCESS BY INDEX ROWID BATCHED| RETAIL_ORDERS         |    20 |   200 |    23   (0)| 00:00:01 |
+|*  3 |    INDEX RANGE SCAN                  | RETAIL_IDX_O_CUSTOMER |    20 |       |     3   (0)| 00:00:01 |
+|*  4 |   INDEX RANGE SCAN                   | RETAIL_IDX_PAY_ORDER  |   600K|  7031K|     2   (0)| 00:00:01 |
+--------------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   3 - access(&quot;O&quot;.&quot;CUSTOMER_ID&quot;=1234)
+   4 - access(&quot;P&quot;.&quot;ORDER_ID&quot;=&quot;O&quot;.&quot;ORDER_ID&quot; AND &quot;P&quot;.&quot;STATUS&quot;=&#x27;PAID&#x27;)
+
+Note
+-----
+   - this is an adaptive plan</pre></div><small>SQL and DBMS_XPLAN output from the real Oracle session. These are estimated execution plans, not actual cursor statistics. Recorded zero denotes timing precision.</small></section><section id="region_count"><div class="label">ORACLE 19C · SQL*Plus / DBMS_XPLAN · 27 DEC 2026</div><h2>Region Count</h2><p class="sub">Synthetic retail dataset · 1,000,000 orders · 3,000,000 items</p><span class="badge">0 set differences · 1 → 1 result rows</span><div class="phase"><div class="phase-header"><h3>Baseline</h3><strong>27 ms</strong></div><pre class="query">SELECT COUNT(*) FROM retail_orders WHERE customer_id IN (SELECT customer_id FROM retail_customers WHERE TO_CHAR(region_id)=&#x27;3&#x27;)</pre><pre class="plan">Plan hash value: 1593373911
+
+----------------------------------------------------------------------------------------
+| Id  | Operation           | Name             | Rows  | Bytes | Cost (%CPU)| Time     |
+----------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT    |                  |     1 |    13 |  1245   (2)| 00:00:01 |
+|   1 |  SORT AGGREGATE     |                  |     1 |    13 |            |          |
+|*  2 |   HASH JOIN         |                  | 98939 |  1256K|  1245   (2)| 00:00:01 |
+|*  3 |    TABLE ACCESS FULL| RETAIL_CUSTOMERS |  5000 | 40000 |    28   (4)| 00:00:01 |
+|   4 |    TABLE ACCESS FULL| RETAIL_ORDERS    |  1000K|  4882K|  1209   (2)| 00:00:01 |
+----------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - access(&quot;CUSTOMER_ID&quot;=&quot;CUSTOMER_ID&quot;)
+   3 - filter(TO_CHAR(&quot;REGION_ID&quot;)=&#x27;3&#x27;)</pre></div><div class="phase"><div class="phase-header"><h3>Optimized</h3><strong>29 ms</strong></div><pre class="query">SELECT COUNT(*) FROM retail_orders o JOIN retail_customers c ON c.customer_id=o.customer_id WHERE c.region_id=3</pre><pre class="plan">Plan hash value: 204170207
+
+------------------------------------------------------------------------------------------------
+| Id  | Operation              | Name                  | Rows  | Bytes | Cost (%CPU)| Time     |
+------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT       |                       |     1 |    13 |   946   (3)| 00:00:01 |
+|   1 |  SORT AGGREGATE        |                       |     1 |    13 |            |          |
+|*  2 |   HASH JOIN            |                       | 98939 |  1256K|   946   (3)| 00:00:01 |
+|*  3 |    TABLE ACCESS FULL   | RETAIL_CUSTOMERS      |  5000 | 40000 |    28   (4)| 00:00:01 |
+|   4 |    INDEX FAST FULL SCAN| RETAIL_IDX_O_CUSTOMER |  1000K|  4882K|   911   (2)| 00:00:01 |
+------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - access(&quot;C&quot;.&quot;CUSTOMER_ID&quot;=&quot;O&quot;.&quot;CUSTOMER_ID&quot;)
+   3 - filter(&quot;C&quot;.&quot;REGION_ID&quot;=3)
+
+Note
+-----
+   - this is an adaptive plan</pre></div><small>SQL and DBMS_XPLAN output from the real Oracle session. These are estimated execution plans, not actual cursor statistics. Recorded zero denotes timing precision.</small></section><section id="category_sales"><div class="label">ORACLE 19C · SQL*Plus / DBMS_XPLAN · 27 DEC 2026</div><h2>Category Sales</h2><p class="sub">Synthetic retail dataset · 1,000,000 orders · 3,000,000 items</p><span class="badge">0 set differences · 1 → 1 result rows</span><div class="phase"><div class="phase-header"><h3>Baseline</h3><strong>132 ms</strong></div><pre class="query">SELECT SUM(i.qty*i.unit_price_cents) FROM retail_order_items i WHERE i.product_id IN (SELECT product_id FROM retail_products WHERE TO_CHAR(category_id)=&#x27;5&#x27;)</pre><pre class="plan">Plan hash value: 3883526545
+
+------------------------------------------------------------------------------------------
+| Id  | Operation           | Name               | Rows  | Bytes | Cost (%CPU)| Time     |
+------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT    |                    |     1 |    19 |  3379   (3)| 00:00:01 |
+|   1 |  SORT AGGREGATE     |                    |     1 |    19 |            |          |
+|*  2 |   HASH JOIN         |                    |   150K|  2783K|  3379   (3)| 00:00:01 |
+|*  3 |    TABLE ACCESS FULL| RETAIL_PRODUCTS    |   500 |  3500 |     9   (0)| 00:00:01 |
+|   4 |    TABLE ACCESS FULL| RETAIL_ORDER_ITEMS |  3000K|    34M|  3347   (2)| 00:00:01 |
+------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - access(&quot;I&quot;.&quot;PRODUCT_ID&quot;=&quot;PRODUCT_ID&quot;)
+   3 - filter(TO_CHAR(&quot;CATEGORY_ID&quot;)=&#x27;5&#x27;)</pre></div><div class="phase"><div class="phase-header"><h3>Optimized</h3><strong>100 ms</strong></div><pre class="query">SELECT SUM(i.qty*i.unit_price_cents) FROM retail_order_items i JOIN retail_products p ON p.product_id=i.product_id WHERE p.category_id=5</pre><pre class="plan">Plan hash value: 3883526545
+
+------------------------------------------------------------------------------------------
+| Id  | Operation           | Name               | Rows  | Bytes | Cost (%CPU)| Time     |
+------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT    |                    |     1 |    19 |  3379   (3)| 00:00:01 |
+|   1 |  SORT AGGREGATE     |                    |     1 |    19 |            |          |
+|*  2 |   HASH JOIN         |                    |   150K|  2783K|  3379   (3)| 00:00:01 |
+|*  3 |    TABLE ACCESS FULL| RETAIL_PRODUCTS    |   500 |  3500 |     9   (0)| 00:00:01 |
+|   4 |    TABLE ACCESS FULL| RETAIL_ORDER_ITEMS |  3000K|    34M|  3347   (2)| 00:00:01 |
+------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - access(&quot;P&quot;.&quot;PRODUCT_ID&quot;=&quot;I&quot;.&quot;PRODUCT_ID&quot;)
+   3 - filter(&quot;P&quot;.&quot;CATEGORY_ID&quot;=5)
+
+Note
+-----
+   - this is an adaptive plan</pre></div><small>SQL and DBMS_XPLAN output from the real Oracle session. These are estimated execution plans, not actual cursor statistics. Recorded zero denotes timing precision.</small></section><section id="payment_day"><div class="label">ORACLE 19C · SQL*Plus / DBMS_XPLAN · 27 DEC 2026</div><h2>Payment Day</h2><p class="sub">Synthetic retail dataset · 1,000,000 orders · 3,000,000 items</p><span class="badge">0 set differences · 1 → 1 result rows</span><div class="phase"><div class="phase-header"><h3>Baseline</h3><strong>156 ms</strong></div><pre class="query">SELECT SUM(p.amount_cents) FROM retail_payments p JOIN retail_orders o ON p.order_id=o.order_id WHERE TRUNC(o.order_date)=DATE &#x27;2024-05-01&#x27; AND p.status=&#x27;PAID&#x27;</pre><pre class="plan">Plan hash value: 934855072
+
+---------------------------------------------------------------------------------------
+| Id  | Operation           | Name            | Rows  | Bytes | Cost (%CPU)| Time     |
+---------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT    |                 |     1 |    30 |  2285   (5)| 00:00:01 |
+|   1 |  SORT AGGREGATE     |                 |     1 |    30 |            |          |
+|*  2 |   HASH JOIN         |                 | 10000 |   292K|  2285   (5)| 00:00:01 |
+|*  3 |    TABLE ACCESS FULL| RETAIL_ORDERS   | 10000 |   126K|  1271   (7)| 00:00:01 |
+|*  4 |    TABLE ACCESS FULL| RETAIL_PAYMENTS |   500K|  8300K|  1010   (3)| 00:00:01 |
+---------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - access(&quot;P&quot;.&quot;ORDER_ID&quot;=&quot;O&quot;.&quot;ORDER_ID&quot;)
+   3 - filter(TRUNC(INTERNAL_FUNCTION(&quot;O&quot;.&quot;ORDER_DATE&quot;))=TO_DATE(&#x27; 2024-05-01
+              00:00:00&#x27;, &#x27;syyyy-mm-dd hh24:mi:ss&#x27;))
+   4 - filter(&quot;P&quot;.&quot;STATUS&quot;=&#x27;PAID&#x27;)</pre></div><div class="phase"><div class="phase-header"><h3>Optimized</h3><strong>39 ms</strong></div><pre class="query">SELECT SUM(p.amount_cents) FROM retail_orders o JOIN retail_payments p ON p.order_id=o.order_id WHERE o.order_date&gt;=DATE &#x27;2024-05-01&#x27; AND o.order_date&lt;DATE &#x27;2024-05-02&#x27; AND p.status=&#x27;PAID&#x27;</pre><pre class="plan">Plan hash value: 934855072
+
+---------------------------------------------------------------------------------------
+| Id  | Operation           | Name            | Rows  | Bytes | Cost (%CPU)| Time     |
+---------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT    |                 |     1 |    30 |  2230   (3)| 00:00:01 |
+|   1 |  SORT AGGREGATE     |                 |     1 |    30 |            |          |
+|*  2 |   HASH JOIN         |                 |  1484 | 44520 |  2230   (3)| 00:00:01 |
+|*  3 |    TABLE ACCESS FULL| RETAIL_ORDERS   |  1484 | 19292 |  1215   (2)| 00:00:01 |
+|*  4 |    TABLE ACCESS FULL| RETAIL_PAYMENTS |   600K|  9960K|  1010   (3)| 00:00:01 |
+---------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - access(&quot;P&quot;.&quot;ORDER_ID&quot;=&quot;O&quot;.&quot;ORDER_ID&quot;)
+   3 - filter(&quot;O&quot;.&quot;ORDER_DATE&quot;&lt;TO_DATE(&#x27; 2024-05-02 00:00:00&#x27;, &#x27;syyyy-mm-dd
+              hh24:mi:ss&#x27;) AND &quot;O&quot;.&quot;ORDER_DATE&quot;&gt;=TO_DATE(&#x27; 2024-05-01 00:00:00&#x27;,
+              &#x27;syyyy-mm-dd hh24:mi:ss&#x27;))
+   4 - filter(&quot;P&quot;.&quot;STATUS&quot;=&#x27;PAID&#x27;)
+
+Note
+-----
+   - this is an adaptive plan</pre></div><small>SQL and DBMS_XPLAN output from the real Oracle session. These are estimated execution plans, not actual cursor statistics. Recorded zero denotes timing precision.</small></section></main></html>

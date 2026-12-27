@@ -1,0 +1,11 @@
+case,baseline_median_ms,optimized_median_ms_recorded,optimized_below_timer_resolution,result_rows_baseline,result_rows_optimized,set_differences,baseline_plan_hash,optimized_plan_hash
+day_range,127.0,15.0,False,1370,1370,0,811194579,811194579
+month_range,96.0,0.0,True,1,1,0,3786670630,3413721207
+customer_history,57.0,0.0,True,20,20,0,811194579,1251053697
+status_and_date,93.0,0.0,True,1,1,0,3786670630,529889528
+item_lookup,181.0,0.0,True,3,3,0,851623197,2865370688
+product_lookup,182.0,0.0,True,1,1,0,227354552,2044908323
+paid_exists,35.0,0.0,True,20,20,0,4281031072,3203421362
+region_count,27.0,29.0,False,1,1,0,1593373911,204170207
+category_sales,132.0,100.0,False,1,1,0,3883526545,3883526545
+payment_day,156.0,39.0,False,1,1,0,934855072,934855072

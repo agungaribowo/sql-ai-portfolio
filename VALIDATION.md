@@ -9,11 +9,15 @@
 - All 10 tuning-query rewrite pairs returned the same rows on a small SQLite mirror fixture using a limited DATE/TRUNC/TO_CHAR translation; this is a semantic smoke test, not an Oracle benchmark.
 - Six automated unit test methods passed; Python source compiled.
 
+## Verified in Oracle 19c (27 December 2026)
+- Full synthetic dataset loaded: 50,000 customers, 10,000 products, 1,000,000 orders, 3,000,000 order items and 1,000,000 payments.
+- All 10 query pairs had zero set differences in the native Oracle run; returned row counts matched.
+- PL/SQL bulk summary: 1,000,000 rows; bidirectional reconciliation returned zero differences.
+- [Evidence report, actual SQL*Plus transcripts and before/after plans](oracle-sql-performance-tuning/evidence/2026-12-27/). The run includes one slight regression and six optimized values below timer resolution, with no unsupported speedup claims.
+
 ## Pending hands-on verification
-- Oracle version, schema privileges and space; run 10,000-order smoke load first, then full million-order load only if practical.
-- Execute the Oracle tuning suite and verify identical output across all 10 pairs. Inspect actual cursor plans if permitted, account for caching and index build costs, and report regressions as well as improvements.
-- Run the PL/SQL procedure and compare every summary row to direct aggregation.
+- Actual cursor row-source statistics and a concurrent/write-heavy workload (beyond this isolated benchmark).
 - Load the separate Oracle evaluation fixture, check all 100 expected results on Oracle, then evaluate real candidate responses using a safe test connection.
 - Import the two synthetic task sets into Label Studio, inspect interfaces and export a small human-reviewed sample. Measure real annotator agreement only with independent labels.
 
-No verified Oracle performance metric, model-comparison result or human annotation accreditation is claimed yet.
+The SQL tuning case now has verified Oracle evidence; real AI model-comparison results and human annotation accreditation are not claimed.

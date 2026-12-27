@@ -1,0 +1,65 @@
+
+Session altered.
+
+
+User altered.
+
+
+Procedure created.
+
+No errors.
+
+PL/SQL procedure successfully completed.
+
+
+SMOKE_SUMMARY_ROWS
+------------------
+	     10000
+
+1 row selected.
+
+
+SMOKE_SUMMARY_MISMATCHES
+------------------------
+		       0
+
+1 row selected.
+
+
+Commit complete.
+
+=== EXPAND TO ONE MILLION ORDERS ===
+
+PL/SQL procedure successfully completed.
+
+
+990000 rows created.
+
+Elapsed: 00:00:09.46
+
+2970000 rows created.
+
+Elapsed: 00:00:40.45
+
+990000 rows created.
+
+Elapsed: 00:00:17.05
+
+Commit complete.
+
+Elapsed: 00:00:00.03
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:07.01
+=== FINAL DATASET ===
+
+TABLE_NAME  ROWS_COUNT
+----------- ----------
+CUSTOMERS	 50000
+PRODUCTS	 10000
+ORDERS	       1000000
+ORDER_ITEMS    3000000
+PAYMENTS       1000000
+
+5 rows selected.
