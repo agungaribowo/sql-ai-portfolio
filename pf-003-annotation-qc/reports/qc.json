@@ -1,0 +1,46 @@
+{
+  "source_count": 300,
+  "export_count": 300,
+  "unique_source_ids_seen": 299,
+  "clean_source_ids": 293,
+  "clean_source_rate": 0.9766666666666667,
+  "issue_counts": {
+    "annotation_count": 1,
+    "invalid_label": 1,
+    "label_cardinality": 1,
+    "gold_mismatch": 1,
+    "text_mismatch": 1,
+    "duplicate_task": 1,
+    "missing_task": 1
+  },
+  "findings": [
+    {
+      "sample_id": "ID-003",
+      "code": "annotation_count"
+    },
+    {
+      "sample_id": "ID-004",
+      "code": "invalid_label"
+    },
+    {
+      "sample_id": "ID-005",
+      "code": "label_cardinality"
+    },
+    {
+      "sample_id": "ID-006",
+      "code": "gold_mismatch"
+    },
+    {
+      "sample_id": "ID-007",
+      "code": "text_mismatch"
+    },
+    {
+      "sample_id": "ID-002",
+      "code": "duplicate_task"
+    },
+    {
+      "sample_id": "ID-001",
+      "code": "missing_task"
+    }
+  ]
+}

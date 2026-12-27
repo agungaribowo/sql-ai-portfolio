@@ -1,0 +1,802 @@
+[
+  {
+    "data": {
+      "task_id": "SQL-001",
+      "prompt": "List order IDs for month 1, in ascending order.",
+      "reference_sql": "SELECT order_id FROM eval_orders WHERE month_no=1 ORDER BY order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-002",
+      "prompt": "Return count and total amount in cents for month 1; include all statuses and return zero for empty totals.",
+      "reference_sql": "SELECT COUNT(*), COALESCE(SUM(amount_cents),0) FROM eval_orders WHERE month_no=1",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-003",
+      "prompt": "For region 1, show customer ID and order count (including zero-order customers), sorted by customer ID.",
+      "reference_sql": "SELECT c.customer_id,COUNT(o.order_id) FROM eval_customers c LEFT JOIN eval_orders o ON c.customer_id=o.customer_id WHERE c.region_id=1 GROUP BY c.customer_id ORDER BY c.customer_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-004",
+      "prompt": "For month 1, show completed and cancelled counts as two columns.",
+      "reference_sql": "SELECT COALESCE(SUM(CASE WHEN status='COMPLETE' THEN 1 ELSE 0 END),0),COALESCE(SUM(CASE WHEN status='CANCELLED' THEN 1 ELSE 0 END),0) FROM eval_orders WHERE month_no=1",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-005",
+      "prompt": "List distinct order IDs for month 1 that have a PAID payment; sort by ID.",
+      "reference_sql": "SELECT o.order_id FROM eval_orders o WHERE o.month_no=1 AND EXISTS (SELECT 1 FROM eval_payments p WHERE p.order_id=o.order_id AND p.status='PAID') ORDER BY o.order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-006",
+      "prompt": "List order IDs for month 1 with no PAID payment; sort by ID.",
+      "reference_sql": "SELECT o.order_id FROM eval_orders o WHERE o.month_no=1 AND NOT EXISTS (SELECT 1 FROM eval_payments p WHERE p.order_id=o.order_id AND p.status='PAID') ORDER BY o.order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-007",
+      "prompt": "For month 1, return order ID, order amount, and sum of PAID payment cents (zero if none). Sort by ID.",
+      "reference_sql": "SELECT o.order_id,o.amount_cents,COALESCE(p.paid,0) FROM eval_orders o LEFT JOIN (SELECT order_id,SUM(amount_cents) paid FROM eval_payments WHERE status='PAID' GROUP BY order_id) p ON p.order_id=o.order_id WHERE o.month_no=1 ORDER BY o.order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-008",
+      "prompt": "For month 1, show order ID, amount and row number for the top 3 orders by amount descending, ID ascending. Sort by row number.",
+      "reference_sql": "SELECT order_id,amount_cents,rn FROM (SELECT order_id,amount_cents,ROW_NUMBER() OVER(ORDER BY amount_cents DESC,order_id) rn FROM eval_orders WHERE month_no=1) t WHERE rn<=3 ORDER BY rn",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-009",
+      "prompt": "For month 1, show order ID and cumulative amount in ID order. Sort by ID.",
+      "reference_sql": "SELECT order_id,SUM(amount_cents) OVER(ORDER BY order_id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) FROM eval_orders WHERE month_no=1 ORDER BY order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-010",
+      "prompt": "List customer ID and total order amount for month 1 where total exceeds 9000 cents; sort by customer ID.",
+      "reference_sql": "SELECT customer_id,SUM(amount_cents) FROM eval_orders WHERE month_no=1 GROUP BY customer_id HAVING SUM(amount_cents)>9000 ORDER BY customer_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-011",
+      "prompt": "List order IDs for month 2, in ascending order.",
+      "reference_sql": "SELECT order_id FROM eval_orders WHERE month_no=2 ORDER BY order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-012",
+      "prompt": "Return count and total amount in cents for month 2; include all statuses and return zero for empty totals.",
+      "reference_sql": "SELECT COUNT(*), COALESCE(SUM(amount_cents),0) FROM eval_orders WHERE month_no=2",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-013",
+      "prompt": "For region 2, show customer ID and order count (including zero-order customers), sorted by customer ID.",
+      "reference_sql": "SELECT c.customer_id,COUNT(o.order_id) FROM eval_customers c LEFT JOIN eval_orders o ON c.customer_id=o.customer_id WHERE c.region_id=2 GROUP BY c.customer_id ORDER BY c.customer_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-014",
+      "prompt": "For month 2, show completed and cancelled counts as two columns.",
+      "reference_sql": "SELECT COALESCE(SUM(CASE WHEN status='COMPLETE' THEN 1 ELSE 0 END),0),COALESCE(SUM(CASE WHEN status='CANCELLED' THEN 1 ELSE 0 END),0) FROM eval_orders WHERE month_no=2",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-015",
+      "prompt": "List distinct order IDs for month 2 that have a PAID payment; sort by ID.",
+      "reference_sql": "SELECT o.order_id FROM eval_orders o WHERE o.month_no=2 AND EXISTS (SELECT 1 FROM eval_payments p WHERE p.order_id=o.order_id AND p.status='PAID') ORDER BY o.order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-016",
+      "prompt": "List order IDs for month 2 with no PAID payment; sort by ID.",
+      "reference_sql": "SELECT o.order_id FROM eval_orders o WHERE o.month_no=2 AND NOT EXISTS (SELECT 1 FROM eval_payments p WHERE p.order_id=o.order_id AND p.status='PAID') ORDER BY o.order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-017",
+      "prompt": "For month 2, return order ID, order amount, and sum of PAID payment cents (zero if none). Sort by ID.",
+      "reference_sql": "SELECT o.order_id,o.amount_cents,COALESCE(p.paid,0) FROM eval_orders o LEFT JOIN (SELECT order_id,SUM(amount_cents) paid FROM eval_payments WHERE status='PAID' GROUP BY order_id) p ON p.order_id=o.order_id WHERE o.month_no=2 ORDER BY o.order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-018",
+      "prompt": "For month 2, show order ID, amount and row number for the top 3 orders by amount descending, ID ascending. Sort by row number.",
+      "reference_sql": "SELECT order_id,amount_cents,rn FROM (SELECT order_id,amount_cents,ROW_NUMBER() OVER(ORDER BY amount_cents DESC,order_id) rn FROM eval_orders WHERE month_no=2) t WHERE rn<=3 ORDER BY rn",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-019",
+      "prompt": "For month 2, show order ID and cumulative amount in ID order. Sort by ID.",
+      "reference_sql": "SELECT order_id,SUM(amount_cents) OVER(ORDER BY order_id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) FROM eval_orders WHERE month_no=2 ORDER BY order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-020",
+      "prompt": "List customer ID and total order amount for month 2 where total exceeds 9000 cents; sort by customer ID.",
+      "reference_sql": "SELECT customer_id,SUM(amount_cents) FROM eval_orders WHERE month_no=2 GROUP BY customer_id HAVING SUM(amount_cents)>9000 ORDER BY customer_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-021",
+      "prompt": "List order IDs for month 3, in ascending order.",
+      "reference_sql": "SELECT order_id FROM eval_orders WHERE month_no=3 ORDER BY order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-022",
+      "prompt": "Return count and total amount in cents for month 3; include all statuses and return zero for empty totals.",
+      "reference_sql": "SELECT COUNT(*), COALESCE(SUM(amount_cents),0) FROM eval_orders WHERE month_no=3",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-023",
+      "prompt": "For region 3, show customer ID and order count (including zero-order customers), sorted by customer ID.",
+      "reference_sql": "SELECT c.customer_id,COUNT(o.order_id) FROM eval_customers c LEFT JOIN eval_orders o ON c.customer_id=o.customer_id WHERE c.region_id=3 GROUP BY c.customer_id ORDER BY c.customer_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-024",
+      "prompt": "For month 3, show completed and cancelled counts as two columns.",
+      "reference_sql": "SELECT COALESCE(SUM(CASE WHEN status='COMPLETE' THEN 1 ELSE 0 END),0),COALESCE(SUM(CASE WHEN status='CANCELLED' THEN 1 ELSE 0 END),0) FROM eval_orders WHERE month_no=3",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-025",
+      "prompt": "List distinct order IDs for month 3 that have a PAID payment; sort by ID.",
+      "reference_sql": "SELECT o.order_id FROM eval_orders o WHERE o.month_no=3 AND EXISTS (SELECT 1 FROM eval_payments p WHERE p.order_id=o.order_id AND p.status='PAID') ORDER BY o.order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-026",
+      "prompt": "List order IDs for month 3 with no PAID payment; sort by ID.",
+      "reference_sql": "SELECT o.order_id FROM eval_orders o WHERE o.month_no=3 AND NOT EXISTS (SELECT 1 FROM eval_payments p WHERE p.order_id=o.order_id AND p.status='PAID') ORDER BY o.order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-027",
+      "prompt": "For month 3, return order ID, order amount, and sum of PAID payment cents (zero if none). Sort by ID.",
+      "reference_sql": "SELECT o.order_id,o.amount_cents,COALESCE(p.paid,0) FROM eval_orders o LEFT JOIN (SELECT order_id,SUM(amount_cents) paid FROM eval_payments WHERE status='PAID' GROUP BY order_id) p ON p.order_id=o.order_id WHERE o.month_no=3 ORDER BY o.order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-028",
+      "prompt": "For month 3, show order ID, amount and row number for the top 3 orders by amount descending, ID ascending. Sort by row number.",
+      "reference_sql": "SELECT order_id,amount_cents,rn FROM (SELECT order_id,amount_cents,ROW_NUMBER() OVER(ORDER BY amount_cents DESC,order_id) rn FROM eval_orders WHERE month_no=3) t WHERE rn<=3 ORDER BY rn",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-029",
+      "prompt": "For month 3, show order ID and cumulative amount in ID order. Sort by ID.",
+      "reference_sql": "SELECT order_id,SUM(amount_cents) OVER(ORDER BY order_id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) FROM eval_orders WHERE month_no=3 ORDER BY order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-030",
+      "prompt": "List customer ID and total order amount for month 3 where total exceeds 9000 cents; sort by customer ID.",
+      "reference_sql": "SELECT customer_id,SUM(amount_cents) FROM eval_orders WHERE month_no=3 GROUP BY customer_id HAVING SUM(amount_cents)>9000 ORDER BY customer_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-031",
+      "prompt": "List order IDs for month 4, in ascending order.",
+      "reference_sql": "SELECT order_id FROM eval_orders WHERE month_no=4 ORDER BY order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-032",
+      "prompt": "Return count and total amount in cents for month 4; include all statuses and return zero for empty totals.",
+      "reference_sql": "SELECT COUNT(*), COALESCE(SUM(amount_cents),0) FROM eval_orders WHERE month_no=4",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-033",
+      "prompt": "For region 4, show customer ID and order count (including zero-order customers), sorted by customer ID.",
+      "reference_sql": "SELECT c.customer_id,COUNT(o.order_id) FROM eval_customers c LEFT JOIN eval_orders o ON c.customer_id=o.customer_id WHERE c.region_id=4 GROUP BY c.customer_id ORDER BY c.customer_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-034",
+      "prompt": "For month 4, show completed and cancelled counts as two columns.",
+      "reference_sql": "SELECT COALESCE(SUM(CASE WHEN status='COMPLETE' THEN 1 ELSE 0 END),0),COALESCE(SUM(CASE WHEN status='CANCELLED' THEN 1 ELSE 0 END),0) FROM eval_orders WHERE month_no=4",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-035",
+      "prompt": "List distinct order IDs for month 4 that have a PAID payment; sort by ID.",
+      "reference_sql": "SELECT o.order_id FROM eval_orders o WHERE o.month_no=4 AND EXISTS (SELECT 1 FROM eval_payments p WHERE p.order_id=o.order_id AND p.status='PAID') ORDER BY o.order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-036",
+      "prompt": "List order IDs for month 4 with no PAID payment; sort by ID.",
+      "reference_sql": "SELECT o.order_id FROM eval_orders o WHERE o.month_no=4 AND NOT EXISTS (SELECT 1 FROM eval_payments p WHERE p.order_id=o.order_id AND p.status='PAID') ORDER BY o.order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-037",
+      "prompt": "For month 4, return order ID, order amount, and sum of PAID payment cents (zero if none). Sort by ID.",
+      "reference_sql": "SELECT o.order_id,o.amount_cents,COALESCE(p.paid,0) FROM eval_orders o LEFT JOIN (SELECT order_id,SUM(amount_cents) paid FROM eval_payments WHERE status='PAID' GROUP BY order_id) p ON p.order_id=o.order_id WHERE o.month_no=4 ORDER BY o.order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-038",
+      "prompt": "For month 4, show order ID, amount and row number for the top 3 orders by amount descending, ID ascending. Sort by row number.",
+      "reference_sql": "SELECT order_id,amount_cents,rn FROM (SELECT order_id,amount_cents,ROW_NUMBER() OVER(ORDER BY amount_cents DESC,order_id) rn FROM eval_orders WHERE month_no=4) t WHERE rn<=3 ORDER BY rn",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-039",
+      "prompt": "For month 4, show order ID and cumulative amount in ID order. Sort by ID.",
+      "reference_sql": "SELECT order_id,SUM(amount_cents) OVER(ORDER BY order_id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) FROM eval_orders WHERE month_no=4 ORDER BY order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-040",
+      "prompt": "List customer ID and total order amount for month 4 where total exceeds 9000 cents; sort by customer ID.",
+      "reference_sql": "SELECT customer_id,SUM(amount_cents) FROM eval_orders WHERE month_no=4 GROUP BY customer_id HAVING SUM(amount_cents)>9000 ORDER BY customer_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-041",
+      "prompt": "List order IDs for month 5, in ascending order.",
+      "reference_sql": "SELECT order_id FROM eval_orders WHERE month_no=5 ORDER BY order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-042",
+      "prompt": "Return count and total amount in cents for month 5; include all statuses and return zero for empty totals.",
+      "reference_sql": "SELECT COUNT(*), COALESCE(SUM(amount_cents),0) FROM eval_orders WHERE month_no=5",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-043",
+      "prompt": "For region 5, show customer ID and order count (including zero-order customers), sorted by customer ID.",
+      "reference_sql": "SELECT c.customer_id,COUNT(o.order_id) FROM eval_customers c LEFT JOIN eval_orders o ON c.customer_id=o.customer_id WHERE c.region_id=5 GROUP BY c.customer_id ORDER BY c.customer_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-044",
+      "prompt": "For month 5, show completed and cancelled counts as two columns.",
+      "reference_sql": "SELECT COALESCE(SUM(CASE WHEN status='COMPLETE' THEN 1 ELSE 0 END),0),COALESCE(SUM(CASE WHEN status='CANCELLED' THEN 1 ELSE 0 END),0) FROM eval_orders WHERE month_no=5",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-045",
+      "prompt": "List distinct order IDs for month 5 that have a PAID payment; sort by ID.",
+      "reference_sql": "SELECT o.order_id FROM eval_orders o WHERE o.month_no=5 AND EXISTS (SELECT 1 FROM eval_payments p WHERE p.order_id=o.order_id AND p.status='PAID') ORDER BY o.order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-046",
+      "prompt": "List order IDs for month 5 with no PAID payment; sort by ID.",
+      "reference_sql": "SELECT o.order_id FROM eval_orders o WHERE o.month_no=5 AND NOT EXISTS (SELECT 1 FROM eval_payments p WHERE p.order_id=o.order_id AND p.status='PAID') ORDER BY o.order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-047",
+      "prompt": "For month 5, return order ID, order amount, and sum of PAID payment cents (zero if none). Sort by ID.",
+      "reference_sql": "SELECT o.order_id,o.amount_cents,COALESCE(p.paid,0) FROM eval_orders o LEFT JOIN (SELECT order_id,SUM(amount_cents) paid FROM eval_payments WHERE status='PAID' GROUP BY order_id) p ON p.order_id=o.order_id WHERE o.month_no=5 ORDER BY o.order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-048",
+      "prompt": "For month 5, show order ID, amount and row number for the top 3 orders by amount descending, ID ascending. Sort by row number.",
+      "reference_sql": "SELECT order_id,amount_cents,rn FROM (SELECT order_id,amount_cents,ROW_NUMBER() OVER(ORDER BY amount_cents DESC,order_id) rn FROM eval_orders WHERE month_no=5) t WHERE rn<=3 ORDER BY rn",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-049",
+      "prompt": "For month 5, show order ID and cumulative amount in ID order. Sort by ID.",
+      "reference_sql": "SELECT order_id,SUM(amount_cents) OVER(ORDER BY order_id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) FROM eval_orders WHERE month_no=5 ORDER BY order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-050",
+      "prompt": "List customer ID and total order amount for month 5 where total exceeds 9000 cents; sort by customer ID.",
+      "reference_sql": "SELECT customer_id,SUM(amount_cents) FROM eval_orders WHERE month_no=5 GROUP BY customer_id HAVING SUM(amount_cents)>9000 ORDER BY customer_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-051",
+      "prompt": "List order IDs for month 6, in ascending order.",
+      "reference_sql": "SELECT order_id FROM eval_orders WHERE month_no=6 ORDER BY order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-052",
+      "prompt": "Return count and total amount in cents for month 6; include all statuses and return zero for empty totals.",
+      "reference_sql": "SELECT COUNT(*), COALESCE(SUM(amount_cents),0) FROM eval_orders WHERE month_no=6",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-053",
+      "prompt": "For region 6, show customer ID and order count (including zero-order customers), sorted by customer ID.",
+      "reference_sql": "SELECT c.customer_id,COUNT(o.order_id) FROM eval_customers c LEFT JOIN eval_orders o ON c.customer_id=o.customer_id WHERE c.region_id=6 GROUP BY c.customer_id ORDER BY c.customer_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-054",
+      "prompt": "For month 6, show completed and cancelled counts as two columns.",
+      "reference_sql": "SELECT COALESCE(SUM(CASE WHEN status='COMPLETE' THEN 1 ELSE 0 END),0),COALESCE(SUM(CASE WHEN status='CANCELLED' THEN 1 ELSE 0 END),0) FROM eval_orders WHERE month_no=6",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-055",
+      "prompt": "List distinct order IDs for month 6 that have a PAID payment; sort by ID.",
+      "reference_sql": "SELECT o.order_id FROM eval_orders o WHERE o.month_no=6 AND EXISTS (SELECT 1 FROM eval_payments p WHERE p.order_id=o.order_id AND p.status='PAID') ORDER BY o.order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-056",
+      "prompt": "List order IDs for month 6 with no PAID payment; sort by ID.",
+      "reference_sql": "SELECT o.order_id FROM eval_orders o WHERE o.month_no=6 AND NOT EXISTS (SELECT 1 FROM eval_payments p WHERE p.order_id=o.order_id AND p.status='PAID') ORDER BY o.order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-057",
+      "prompt": "For month 6, return order ID, order amount, and sum of PAID payment cents (zero if none). Sort by ID.",
+      "reference_sql": "SELECT o.order_id,o.amount_cents,COALESCE(p.paid,0) FROM eval_orders o LEFT JOIN (SELECT order_id,SUM(amount_cents) paid FROM eval_payments WHERE status='PAID' GROUP BY order_id) p ON p.order_id=o.order_id WHERE o.month_no=6 ORDER BY o.order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-058",
+      "prompt": "For month 6, show order ID, amount and row number for the top 3 orders by amount descending, ID ascending. Sort by row number.",
+      "reference_sql": "SELECT order_id,amount_cents,rn FROM (SELECT order_id,amount_cents,ROW_NUMBER() OVER(ORDER BY amount_cents DESC,order_id) rn FROM eval_orders WHERE month_no=6) t WHERE rn<=3 ORDER BY rn",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-059",
+      "prompt": "For month 6, show order ID and cumulative amount in ID order. Sort by ID.",
+      "reference_sql": "SELECT order_id,SUM(amount_cents) OVER(ORDER BY order_id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) FROM eval_orders WHERE month_no=6 ORDER BY order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-060",
+      "prompt": "List customer ID and total order amount for month 6 where total exceeds 9000 cents; sort by customer ID.",
+      "reference_sql": "SELECT customer_id,SUM(amount_cents) FROM eval_orders WHERE month_no=6 GROUP BY customer_id HAVING SUM(amount_cents)>9000 ORDER BY customer_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-061",
+      "prompt": "List order IDs for month 7, in ascending order.",
+      "reference_sql": "SELECT order_id FROM eval_orders WHERE month_no=7 ORDER BY order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-062",
+      "prompt": "Return count and total amount in cents for month 7; include all statuses and return zero for empty totals.",
+      "reference_sql": "SELECT COUNT(*), COALESCE(SUM(amount_cents),0) FROM eval_orders WHERE month_no=7",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-063",
+      "prompt": "For region 7, show customer ID and order count (including zero-order customers), sorted by customer ID.",
+      "reference_sql": "SELECT c.customer_id,COUNT(o.order_id) FROM eval_customers c LEFT JOIN eval_orders o ON c.customer_id=o.customer_id WHERE c.region_id=7 GROUP BY c.customer_id ORDER BY c.customer_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-064",
+      "prompt": "For month 7, show completed and cancelled counts as two columns.",
+      "reference_sql": "SELECT COALESCE(SUM(CASE WHEN status='COMPLETE' THEN 1 ELSE 0 END),0),COALESCE(SUM(CASE WHEN status='CANCELLED' THEN 1 ELSE 0 END),0) FROM eval_orders WHERE month_no=7",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-065",
+      "prompt": "List distinct order IDs for month 7 that have a PAID payment; sort by ID.",
+      "reference_sql": "SELECT o.order_id FROM eval_orders o WHERE o.month_no=7 AND EXISTS (SELECT 1 FROM eval_payments p WHERE p.order_id=o.order_id AND p.status='PAID') ORDER BY o.order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-066",
+      "prompt": "List order IDs for month 7 with no PAID payment; sort by ID.",
+      "reference_sql": "SELECT o.order_id FROM eval_orders o WHERE o.month_no=7 AND NOT EXISTS (SELECT 1 FROM eval_payments p WHERE p.order_id=o.order_id AND p.status='PAID') ORDER BY o.order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-067",
+      "prompt": "For month 7, return order ID, order amount, and sum of PAID payment cents (zero if none). Sort by ID.",
+      "reference_sql": "SELECT o.order_id,o.amount_cents,COALESCE(p.paid,0) FROM eval_orders o LEFT JOIN (SELECT order_id,SUM(amount_cents) paid FROM eval_payments WHERE status='PAID' GROUP BY order_id) p ON p.order_id=o.order_id WHERE o.month_no=7 ORDER BY o.order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-068",
+      "prompt": "For month 7, show order ID, amount and row number for the top 3 orders by amount descending, ID ascending. Sort by row number.",
+      "reference_sql": "SELECT order_id,amount_cents,rn FROM (SELECT order_id,amount_cents,ROW_NUMBER() OVER(ORDER BY amount_cents DESC,order_id) rn FROM eval_orders WHERE month_no=7) t WHERE rn<=3 ORDER BY rn",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-069",
+      "prompt": "For month 7, show order ID and cumulative amount in ID order. Sort by ID.",
+      "reference_sql": "SELECT order_id,SUM(amount_cents) OVER(ORDER BY order_id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) FROM eval_orders WHERE month_no=7 ORDER BY order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-070",
+      "prompt": "List customer ID and total order amount for month 7 where total exceeds 9000 cents; sort by customer ID.",
+      "reference_sql": "SELECT customer_id,SUM(amount_cents) FROM eval_orders WHERE month_no=7 GROUP BY customer_id HAVING SUM(amount_cents)>9000 ORDER BY customer_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-071",
+      "prompt": "List order IDs for month 8, in ascending order.",
+      "reference_sql": "SELECT order_id FROM eval_orders WHERE month_no=8 ORDER BY order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-072",
+      "prompt": "Return count and total amount in cents for month 8; include all statuses and return zero for empty totals.",
+      "reference_sql": "SELECT COUNT(*), COALESCE(SUM(amount_cents),0) FROM eval_orders WHERE month_no=8",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-073",
+      "prompt": "For region 8, show customer ID and order count (including zero-order customers), sorted by customer ID.",
+      "reference_sql": "SELECT c.customer_id,COUNT(o.order_id) FROM eval_customers c LEFT JOIN eval_orders o ON c.customer_id=o.customer_id WHERE c.region_id=8 GROUP BY c.customer_id ORDER BY c.customer_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-074",
+      "prompt": "For month 8, show completed and cancelled counts as two columns.",
+      "reference_sql": "SELECT COALESCE(SUM(CASE WHEN status='COMPLETE' THEN 1 ELSE 0 END),0),COALESCE(SUM(CASE WHEN status='CANCELLED' THEN 1 ELSE 0 END),0) FROM eval_orders WHERE month_no=8",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-075",
+      "prompt": "List distinct order IDs for month 8 that have a PAID payment; sort by ID.",
+      "reference_sql": "SELECT o.order_id FROM eval_orders o WHERE o.month_no=8 AND EXISTS (SELECT 1 FROM eval_payments p WHERE p.order_id=o.order_id AND p.status='PAID') ORDER BY o.order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-076",
+      "prompt": "List order IDs for month 8 with no PAID payment; sort by ID.",
+      "reference_sql": "SELECT o.order_id FROM eval_orders o WHERE o.month_no=8 AND NOT EXISTS (SELECT 1 FROM eval_payments p WHERE p.order_id=o.order_id AND p.status='PAID') ORDER BY o.order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-077",
+      "prompt": "For month 8, return order ID, order amount, and sum of PAID payment cents (zero if none). Sort by ID.",
+      "reference_sql": "SELECT o.order_id,o.amount_cents,COALESCE(p.paid,0) FROM eval_orders o LEFT JOIN (SELECT order_id,SUM(amount_cents) paid FROM eval_payments WHERE status='PAID' GROUP BY order_id) p ON p.order_id=o.order_id WHERE o.month_no=8 ORDER BY o.order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-078",
+      "prompt": "For month 8, show order ID, amount and row number for the top 3 orders by amount descending, ID ascending. Sort by row number.",
+      "reference_sql": "SELECT order_id,amount_cents,rn FROM (SELECT order_id,amount_cents,ROW_NUMBER() OVER(ORDER BY amount_cents DESC,order_id) rn FROM eval_orders WHERE month_no=8) t WHERE rn<=3 ORDER BY rn",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-079",
+      "prompt": "For month 8, show order ID and cumulative amount in ID order. Sort by ID.",
+      "reference_sql": "SELECT order_id,SUM(amount_cents) OVER(ORDER BY order_id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) FROM eval_orders WHERE month_no=8 ORDER BY order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-080",
+      "prompt": "List customer ID and total order amount for month 8 where total exceeds 9000 cents; sort by customer ID.",
+      "reference_sql": "SELECT customer_id,SUM(amount_cents) FROM eval_orders WHERE month_no=8 GROUP BY customer_id HAVING SUM(amount_cents)>9000 ORDER BY customer_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-081",
+      "prompt": "List order IDs for month 9, in ascending order.",
+      "reference_sql": "SELECT order_id FROM eval_orders WHERE month_no=9 ORDER BY order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-082",
+      "prompt": "Return count and total amount in cents for month 9; include all statuses and return zero for empty totals.",
+      "reference_sql": "SELECT COUNT(*), COALESCE(SUM(amount_cents),0) FROM eval_orders WHERE month_no=9",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-083",
+      "prompt": "For region 9, show customer ID and order count (including zero-order customers), sorted by customer ID.",
+      "reference_sql": "SELECT c.customer_id,COUNT(o.order_id) FROM eval_customers c LEFT JOIN eval_orders o ON c.customer_id=o.customer_id WHERE c.region_id=9 GROUP BY c.customer_id ORDER BY c.customer_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-084",
+      "prompt": "For month 9, show completed and cancelled counts as two columns.",
+      "reference_sql": "SELECT COALESCE(SUM(CASE WHEN status='COMPLETE' THEN 1 ELSE 0 END),0),COALESCE(SUM(CASE WHEN status='CANCELLED' THEN 1 ELSE 0 END),0) FROM eval_orders WHERE month_no=9",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-085",
+      "prompt": "List distinct order IDs for month 9 that have a PAID payment; sort by ID.",
+      "reference_sql": "SELECT o.order_id FROM eval_orders o WHERE o.month_no=9 AND EXISTS (SELECT 1 FROM eval_payments p WHERE p.order_id=o.order_id AND p.status='PAID') ORDER BY o.order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-086",
+      "prompt": "List order IDs for month 9 with no PAID payment; sort by ID.",
+      "reference_sql": "SELECT o.order_id FROM eval_orders o WHERE o.month_no=9 AND NOT EXISTS (SELECT 1 FROM eval_payments p WHERE p.order_id=o.order_id AND p.status='PAID') ORDER BY o.order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-087",
+      "prompt": "For month 9, return order ID, order amount, and sum of PAID payment cents (zero if none). Sort by ID.",
+      "reference_sql": "SELECT o.order_id,o.amount_cents,COALESCE(p.paid,0) FROM eval_orders o LEFT JOIN (SELECT order_id,SUM(amount_cents) paid FROM eval_payments WHERE status='PAID' GROUP BY order_id) p ON p.order_id=o.order_id WHERE o.month_no=9 ORDER BY o.order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-088",
+      "prompt": "For month 9, show order ID, amount and row number for the top 3 orders by amount descending, ID ascending. Sort by row number.",
+      "reference_sql": "SELECT order_id,amount_cents,rn FROM (SELECT order_id,amount_cents,ROW_NUMBER() OVER(ORDER BY amount_cents DESC,order_id) rn FROM eval_orders WHERE month_no=9) t WHERE rn<=3 ORDER BY rn",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-089",
+      "prompt": "For month 9, show order ID and cumulative amount in ID order. Sort by ID.",
+      "reference_sql": "SELECT order_id,SUM(amount_cents) OVER(ORDER BY order_id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) FROM eval_orders WHERE month_no=9 ORDER BY order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-090",
+      "prompt": "List customer ID and total order amount for month 9 where total exceeds 9000 cents; sort by customer ID.",
+      "reference_sql": "SELECT customer_id,SUM(amount_cents) FROM eval_orders WHERE month_no=9 GROUP BY customer_id HAVING SUM(amount_cents)>9000 ORDER BY customer_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-091",
+      "prompt": "List order IDs for month 10, in ascending order.",
+      "reference_sql": "SELECT order_id FROM eval_orders WHERE month_no=10 ORDER BY order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-092",
+      "prompt": "Return count and total amount in cents for month 10; include all statuses and return zero for empty totals.",
+      "reference_sql": "SELECT COUNT(*), COALESCE(SUM(amount_cents),0) FROM eval_orders WHERE month_no=10",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-093",
+      "prompt": "For region 10, show customer ID and order count (including zero-order customers), sorted by customer ID.",
+      "reference_sql": "SELECT c.customer_id,COUNT(o.order_id) FROM eval_customers c LEFT JOIN eval_orders o ON c.customer_id=o.customer_id WHERE c.region_id=10 GROUP BY c.customer_id ORDER BY c.customer_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-094",
+      "prompt": "For month 10, show completed and cancelled counts as two columns.",
+      "reference_sql": "SELECT COALESCE(SUM(CASE WHEN status='COMPLETE' THEN 1 ELSE 0 END),0),COALESCE(SUM(CASE WHEN status='CANCELLED' THEN 1 ELSE 0 END),0) FROM eval_orders WHERE month_no=10",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-095",
+      "prompt": "List distinct order IDs for month 10 that have a PAID payment; sort by ID.",
+      "reference_sql": "SELECT o.order_id FROM eval_orders o WHERE o.month_no=10 AND EXISTS (SELECT 1 FROM eval_payments p WHERE p.order_id=o.order_id AND p.status='PAID') ORDER BY o.order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-096",
+      "prompt": "List order IDs for month 10 with no PAID payment; sort by ID.",
+      "reference_sql": "SELECT o.order_id FROM eval_orders o WHERE o.month_no=10 AND NOT EXISTS (SELECT 1 FROM eval_payments p WHERE p.order_id=o.order_id AND p.status='PAID') ORDER BY o.order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-097",
+      "prompt": "For month 10, return order ID, order amount, and sum of PAID payment cents (zero if none). Sort by ID.",
+      "reference_sql": "SELECT o.order_id,o.amount_cents,COALESCE(p.paid,0) FROM eval_orders o LEFT JOIN (SELECT order_id,SUM(amount_cents) paid FROM eval_payments WHERE status='PAID' GROUP BY order_id) p ON p.order_id=o.order_id WHERE o.month_no=10 ORDER BY o.order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-098",
+      "prompt": "For month 10, show order ID, amount and row number for the top 3 orders by amount descending, ID ascending. Sort by row number.",
+      "reference_sql": "SELECT order_id,amount_cents,rn FROM (SELECT order_id,amount_cents,ROW_NUMBER() OVER(ORDER BY amount_cents DESC,order_id) rn FROM eval_orders WHERE month_no=10) t WHERE rn<=3 ORDER BY rn",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-099",
+      "prompt": "For month 10, show order ID and cumulative amount in ID order. Sort by ID.",
+      "reference_sql": "SELECT order_id,SUM(amount_cents) OVER(ORDER BY order_id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) FROM eval_orders WHERE month_no=10 ORDER BY order_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  },
+  {
+    "data": {
+      "task_id": "SQL-100",
+      "prompt": "List customer ID and total order amount for month 10 where total exceeds 9000 cents; sort by customer ID.",
+      "reference_sql": "SELECT customer_id,SUM(amount_cents) FROM eval_orders WHERE month_no=10 GROUP BY customer_id HAVING SUM(amount_cents)>9000 ORDER BY customer_id",
+      "candidate_sql": "<replace with candidate response>"
+    }
+  }
+]

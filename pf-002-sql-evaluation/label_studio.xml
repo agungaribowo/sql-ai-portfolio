@@ -1,0 +1,15 @@
+<View>
+  <Header value="SQL response evaluation"/>
+  <Text name="prompt" value="$prompt"/>
+  <Header value="Reference query"/>
+  <Text name="reference" value="$reference_sql"/>
+  <Header value="Candidate query"/>
+  <Text name="candidate" value="$candidate_sql"/>
+  <Choices name="verdict" toName="candidate" choice="single" required="true">
+    <Choice value="Correct"/><Choice value="Partially correct"/><Choice value="Incorrect"/><Choice value="Cannot execute"/>
+  </Choices>
+  <Choices name="error_type" toName="candidate" choice="multiple">
+    <Choice value="Join cardinality"/><Choice value="Filtering"/><Choice value="Aggregation"/><Choice value="Ordering"/><Choice value="Dialect"/><Choice value="Other"/>
+  </Choices>
+  <TextArea name="feedback" toName="candidate" required="true" rows="4"/>
+</View>

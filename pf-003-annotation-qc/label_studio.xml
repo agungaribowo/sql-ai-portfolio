@@ -1,0 +1,7 @@
+<View>
+  <Header value="Indonesian sentiment classification"/>
+  <Text name="text" value="$text"/>
+  <Choices name="sentiment" toName="text" choice="single" required="true">
+    <Choice value="positive"/><Choice value="negative"/><Choice value="neutral"/>
+  </Choices>
+</View>

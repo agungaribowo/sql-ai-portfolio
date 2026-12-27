@@ -1,0 +1,513 @@
+{
+  "total": 100,
+  "status_counts": {
+    "result_mismatch": 2,
+    "correct": 94,
+    "ordering_error": 2,
+    "missing": 2
+  },
+  "accuracy_all_tasks": 0.94,
+  "results": [
+    {
+      "id": "SQL-001",
+      "family": "filter",
+      "status": "result_mismatch"
+    },
+    {
+      "id": "SQL-002",
+      "family": "aggregate",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-003",
+      "family": "left_join",
+      "status": "ordering_error"
+    },
+    {
+      "id": "SQL-004",
+      "family": "conditional_aggregation",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-005",
+      "family": "exists",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-006",
+      "family": "anti_join",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-007",
+      "family": "reconciliation",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-008",
+      "family": "window_rank",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-009",
+      "family": "running_total",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-010",
+      "family": "having",
+      "status": "missing"
+    },
+    {
+      "id": "SQL-011",
+      "family": "filter",
+      "status": "result_mismatch"
+    },
+    {
+      "id": "SQL-012",
+      "family": "aggregate",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-013",
+      "family": "left_join",
+      "status": "ordering_error"
+    },
+    {
+      "id": "SQL-014",
+      "family": "conditional_aggregation",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-015",
+      "family": "exists",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-016",
+      "family": "anti_join",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-017",
+      "family": "reconciliation",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-018",
+      "family": "window_rank",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-019",
+      "family": "running_total",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-020",
+      "family": "having",
+      "status": "missing"
+    },
+    {
+      "id": "SQL-021",
+      "family": "filter",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-022",
+      "family": "aggregate",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-023",
+      "family": "left_join",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-024",
+      "family": "conditional_aggregation",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-025",
+      "family": "exists",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-026",
+      "family": "anti_join",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-027",
+      "family": "reconciliation",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-028",
+      "family": "window_rank",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-029",
+      "family": "running_total",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-030",
+      "family": "having",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-031",
+      "family": "filter",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-032",
+      "family": "aggregate",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-033",
+      "family": "left_join",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-034",
+      "family": "conditional_aggregation",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-035",
+      "family": "exists",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-036",
+      "family": "anti_join",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-037",
+      "family": "reconciliation",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-038",
+      "family": "window_rank",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-039",
+      "family": "running_total",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-040",
+      "family": "having",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-041",
+      "family": "filter",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-042",
+      "family": "aggregate",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-043",
+      "family": "left_join",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-044",
+      "family": "conditional_aggregation",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-045",
+      "family": "exists",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-046",
+      "family": "anti_join",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-047",
+      "family": "reconciliation",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-048",
+      "family": "window_rank",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-049",
+      "family": "running_total",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-050",
+      "family": "having",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-051",
+      "family": "filter",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-052",
+      "family": "aggregate",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-053",
+      "family": "left_join",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-054",
+      "family": "conditional_aggregation",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-055",
+      "family": "exists",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-056",
+      "family": "anti_join",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-057",
+      "family": "reconciliation",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-058",
+      "family": "window_rank",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-059",
+      "family": "running_total",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-060",
+      "family": "having",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-061",
+      "family": "filter",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-062",
+      "family": "aggregate",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-063",
+      "family": "left_join",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-064",
+      "family": "conditional_aggregation",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-065",
+      "family": "exists",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-066",
+      "family": "anti_join",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-067",
+      "family": "reconciliation",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-068",
+      "family": "window_rank",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-069",
+      "family": "running_total",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-070",
+      "family": "having",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-071",
+      "family": "filter",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-072",
+      "family": "aggregate",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-073",
+      "family": "left_join",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-074",
+      "family": "conditional_aggregation",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-075",
+      "family": "exists",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-076",
+      "family": "anti_join",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-077",
+      "family": "reconciliation",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-078",
+      "family": "window_rank",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-079",
+      "family": "running_total",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-080",
+      "family": "having",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-081",
+      "family": "filter",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-082",
+      "family": "aggregate",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-083",
+      "family": "left_join",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-084",
+      "family": "conditional_aggregation",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-085",
+      "family": "exists",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-086",
+      "family": "anti_join",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-087",
+      "family": "reconciliation",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-088",
+      "family": "window_rank",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-089",
+      "family": "running_total",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-090",
+      "family": "having",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-091",
+      "family": "filter",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-092",
+      "family": "aggregate",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-093",
+      "family": "left_join",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-094",
+      "family": "conditional_aggregation",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-095",
+      "family": "exists",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-096",
+      "family": "anti_join",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-097",
+      "family": "reconciliation",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-098",
+      "family": "window_rank",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-099",
+      "family": "running_total",
+      "status": "correct"
+    },
+    {
+      "id": "SQL-100",
+      "family": "having",
+      "status": "correct"
+    }
+  ],
+  "provenance": "Synthetic deliberately perturbed result rows; not output from an AI model."
+}
