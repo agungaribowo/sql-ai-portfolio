@@ -14,6 +14,7 @@ From SQL*Plus or SQLcl in this folder:
 @bulk_totals.sql
 EXEC pf_refresh_totals;
 SELECT COUNT(*) FROM pf_order_totals;
+@verify_bulk.sql
 COMMIT;
 ```
 
@@ -23,4 +24,4 @@ Install `python -m pip install oracledb`. Set environment variables ORACLE_USER 
 
 The runner warms each query once, fetches full results and checks multiset equivalence, records median wall time over five executions, records prospective DBMS_XPLAN plans, creates secondary indexes, gathers stats, and repeats with rewritten queries. It refuses an already-indexed baseline. Execution plans here are optimizer estimates, not actual cursor row-source statistics. There is no cache flush; measurements are illustrative and include client fetch. Index build/write costs and workload regressions need separate testing.
 
-Current status: source prepared; Oracle has not been run in this environment. No speedups or benchmark numbers are claimed. Save actual environment.json, benchmark.csv and per-case plans after the local run and explain any regressions. Review row counts and compare the bulk summary to direct aggregation before sharing.
+Current status: all ten rewrites returned equivalent rows on a small SQLite mirror with limited Oracle date/function translation. Oracle has not been run in this environment. No speedups or benchmark numbers are claimed. Save actual environment.json, benchmark.csv and per-case plans after the local run and explain any regressions. Review row counts and compare the bulk summary to direct aggregation before sharing.

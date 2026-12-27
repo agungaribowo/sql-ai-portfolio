@@ -6,7 +6,8 @@
 - Clean control: 300/300 source IDs passed automated checks.
 - Injected-error control: 293/300 source IDs passed; all seven deliberate faults detected.
 - Two Label Studio XML files parsed successfully.
-- Five automated unit test methods passed; Python source compiled.
+- All 10 tuning-query rewrite pairs returned the same rows on a small SQLite mirror fixture using a limited DATE/TRUNC/TO_CHAR translation; this is a semantic smoke test, not an Oracle benchmark.
+- Six automated unit test methods passed; Python source compiled.
 
 ## Pending hands-on verification
 - Oracle version, schema privileges and space; run 10,000-order smoke load first, then full million-order load only if practical.
