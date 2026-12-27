@@ -1,4 +1,4 @@
-# PF-001 | Oracle SQL & PL/SQL Performance Tuning
+# Oracle SQL & PL/SQL Performance Tuning
 
 **Business scenario:** retail transaction reporting on orders, item lines and payments. This exercise tests whether sargable predicates, semijoins and indexing improve query performance while preserving result sets.
 
@@ -12,8 +12,8 @@ From SQL*Plus or SQLcl in this folder:
 @schema.sql
 @seed.sql 10000
 @bulk_totals.sql
-EXEC pf_refresh_totals;
-SELECT COUNT(*) FROM pf_order_totals;
+EXEC retail_refresh_totals;
+SELECT COUNT(*) FROM retail_order_totals;
 @verify_bulk.sql
 COMMIT;
 ```

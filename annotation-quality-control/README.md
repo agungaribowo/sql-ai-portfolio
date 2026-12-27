@@ -1,4 +1,4 @@
-# PF-003 | Annotation Quality Control
+# Annotation Quality Control
 
 Synthetic Indonesian sentiment tasks with deterministic generation, Label Studio-compatible task import and export structure, validation engine and a standalone HTML dashboard.
 

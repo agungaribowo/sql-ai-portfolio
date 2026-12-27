@@ -18,11 +18,11 @@ def main():
     with oracledb.connect(user=user,password=password,dsn=dsn) as conn:
         cur=conn.cursor()
         # Refuse reruns in an already indexed lab; avoid an inconsistent baseline.
-        cur.execute("SELECT COUNT(*) FROM user_indexes WHERE index_name LIKE 'PF_IDX_%'")
-        if cur.fetchone()[0]: raise SystemExit("Use a fresh lab without PF_IDX_ indexes")
+        cur.execute("SELECT COUNT(*) FROM user_indexes WHERE index_name LIKE 'RETAIL_IDX_%'")
+        if cur.fetchone()[0]: raise SystemExit("Use a fresh lab without RETAIL_IDX_ indexes")
         metadata={"database_version":conn.version,"repeats":args.repeats}
         for table in ["customers","products","orders","order_items","payments"]:
-            cur.execute("SELECT COUNT(*) FROM pf_"+table); metadata[table]=cur.fetchone()[0]
+            cur.execute("SELECT COUNT(*) FROM retail_"+table); metadata[table]=cur.fetchone()[0]
         (out/"environment.json").write_text(json.dumps(metadata,indent=2))
         def run(sql, tag):
             cur.execute(sql); ref=Counter(cur.fetchall())

@@ -1,4 +1,4 @@
-# PF-002 | AI Oracle SQL Evaluation Benchmark
+# AI Oracle SQL Evaluation Benchmark
 
 The flagship case study bridges database expertise and AI response evaluation. Ten query families with ten parameterized variants yield 100 distinct SQL tasks, ranging from basic filters to split-payment reconciliation and analytic windows.
 
